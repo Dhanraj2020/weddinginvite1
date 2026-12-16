@@ -41,7 +41,6 @@
 
     button, a, input { font: inherit; }
 
-    /* अखंड पडणारी फुलांची पाकळी व कन्फेटी लेयर */
     .ambient-confetti-layer {
       position: fixed;
       inset: 0;
@@ -75,7 +74,6 @@
       box-shadow: 0 0 8px rgba(246, 220, 150, 0.55);
     }
 
-    /* सिनेमॅटिक टॉप बार */
     .cinema-topbar {
       position: sticky;
       top: 0;
@@ -132,7 +130,6 @@
       transform: translateY(-1px);
     }
 
-    /* झुलणारे झेंडू व आंब्याच्या पानांचे तोरण */
     .garland-bar {
       position: absolute;
       top: 0;
@@ -158,7 +155,6 @@
       animation: garland-sway 4.2s ease-in-out infinite alternate;
     }
 
-    /* सिनेमॅटिक हिरो स्टेज */
     .cinema-hero {
       position: relative;
       min-height: 92svh;
@@ -348,7 +344,6 @@
       transform: translateY(-2px);
     }
 
-    /* सर्वसाधारण विभाग */
     .section {
       position: relative;
       padding: 68px 18px;
@@ -375,7 +370,6 @@
       color: var(--ink);
     }
 
-    /* कपल फोटोंची सिनेमॅटिक गॅलरी */
     .reel-grid {
       max-width: 980px;
       margin: 30px auto 0;
@@ -421,7 +415,45 @@
       font-size: 1.05rem;
     }
 
-    /* स्क्रॅच मुहूर्त कार्ड */
+    .ceremony-grid {
+      max-width: 760px;
+      margin: 30px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ceremony-card {
+      padding: 28px 20px;
+      border: 1.5px solid rgba(212, 155, 56, 0.65);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at top right, var(--blush), transparent 58%),
+        #fffdf9;
+      box-shadow: 0 14px 32px rgba(91, 32, 58, 0.10);
+    }
+
+    .ceremony-icon-img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .customImg { max-height: 110px; }
+
+    .ceremony-card h3 {
+      margin: 4px 0 10px;
+      color: var(--plum);
+      font: 1.45rem "Tiro Devanagari Marathi", serif;
+    }
+
+    .ceremony-time {
+      margin: 0;
+      color: #8c5920;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
     .scratch-section {
       position: relative;
       overflow: hidden;
@@ -541,7 +573,6 @@
       box-shadow: 0 10px 24px rgba(91, 32, 58, 0.25);
     }
 
-    /* पाकळी व कन्फेटी ब्लास्ट */
     .petal-burst {
       position: fixed;
       z-index: 35;
@@ -573,7 +604,6 @@
       background: linear-gradient(135deg, var(--c1, #ffe082), var(--c2, #d49b38));
     }
 
-    /* स्थळ */
     .venue-card {
       max-width: 650px;
       margin: 24px auto 0;
@@ -586,9 +616,9 @@
 
     .venue-address {
       color: var(--plum);
-      font-size: 1.18rem;
+      font-size: 2.18rem;
       font-weight: 600;
-      line-height: 1.85;
+      line-height: 1.5;
       margin-bottom: 18px;
     }
 
@@ -598,7 +628,12 @@
     }
 
     .closing h2 { color: var(--gold-light); }
-    .closing p { max-width: 640px; margin: 14px auto; line-height: 1.9; }
+
+    .closing p {
+      max-width: 640px;
+      margin: 14px auto;
+      line-height: 1.9;
+    }
 
     footer {
       padding: 16px;
@@ -608,7 +643,6 @@
       font-size: 0.92rem;
     }
 
-    /* लाईटबॉक्स */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -667,12 +701,8 @@
         opacity: 0;
         transform: translate3d(0, -10px, 0) rotate(0deg);
       }
-      12% {
-        opacity: 0.9;
-      }
-      88% {
-        opacity: 0.85;
-      }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.85; }
       100% {
         opacity: 0;
         transform: translate3d(var(--drift, 55px), 104svh, 0) rotate(540deg);
@@ -690,9 +720,18 @@
     }
 
     @keyframes petal-blast {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
-      15% { opacity: 1; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1) rotate(120deg); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) scale(0.75) rotate(480deg); }
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1) rotate(120deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) scale(0.75) rotate(480deg);
+      }
     }
 
     @media (max-width: 780px) {
@@ -702,30 +741,60 @@
         margin-left: auto;
         margin-right: auto;
       }
+
+      .ceremony-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+      }
+
+      .ceremony-card { padding: 24px 16px; }
       .reel-card { aspect-ratio: 4 / 5; }
       .section { padding: 54px 16px; }
       .pill-btn { padding: 5px 9px; font-size: 0.78rem; }
+
+      .venue-address {
+        font-size: 1.55rem;
+      }
+
+      .cinema-hero {
+        min-height: 88svh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
-  <!-- अखंड फुलांच्या पाकळ्या व सोनेरी कन्फेटी -->
+
   <div class="ambient-confetti-layer" id="ambientConfetti" aria-hidden="true"></div>
   <div class="petal-burst" id="petalBurst" aria-hidden="true"></div>
 
-  <!-- सिनेमॅटिक टॉप नेव्हिगेशन + सनई-चौघडा म्युझिक बटण -->
   <nav class="cinema-topbar" aria-label="मुख्य विभाग">
-    <div class="brand-tag">माधुरी &#21328; मिलिंद · शुभविवाह</div>
+    <div class="brand-tag">माधुरी ♥ मिलिंद · शुभविवाह</div>
+
     <div class="top-actions">
-      <button class="pill-btn" id="musicBtn" type="button" aria-pressed="false">🎶 सनई-चौघडा</button>
-      <button class="pill-btn" id="toggleSlideshow" type="button">⏸ थांबवा</button>
+      <button class="pill-btn" id="musicBtn" type="button" aria-pressed="false">
+        🎶 सनई-चौघडा
+      </button>
+
+      <button class="pill-btn" id="toggleSlideshow" type="button">
+        ⏸ थांबवा
+      </button>
+
       <a class="pill-btn" href="#muhurtSection">मुहूर्त</a>
     </div>
   </nav>
 
-  <!-- सिनेमॅटिक हिरो विभाग -->
   <header class="cinema-hero" id="top">
+
     <div class="garland-bar" aria-hidden="true">
       <img id="imgGarland" class="garland-img" alt="">
     </div>
@@ -733,106 +802,182 @@
     <img id="imgHeroRangoli" class="hero-rangoli" alt="" aria-hidden="true">
 
     <div class="hero-slides" id="heroSlides">
+
       <div class="hero-slide active" data-caption="पाकळ्यांच्या साक्षीने उमललेला हा प्रेमाचा सिनेमॅटिक क्षण...">
-        <img src="1.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव — लाल साडी व गुलाबाच्या पाकळ्या" class="media-check">
+        <img src="1.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
       </div>
+
       <div class="hero-slide" data-caption="सनई-चौघड्यांच्या स्वरात जुळणारा स्नेहबंध...">
-        <img src="2.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव — निळी साडी व स्नेहपूर्ण क्षण" class="media-check">
+        <img src="2.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
       </div>
+
       <div class="hero-slide" data-caption="दोन जीवांचे... एक सुंदर नाते! शुभविवाह सोहळा">
-        <img src="3.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव — मंगल सोहळा" class="media-check">
+        <img src="3.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
       </div>
+
       <div class="hero-slide" data-caption="दोन जीवांचे... एक सुंदर नाते! शुभविवाह सोहळा">
         <img src="4.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
       </div>
+
     </div>
 
     <div class="cinema-vignette" aria-hidden="true"></div>
     <div class="film-grain" aria-hidden="true"></div>
 
     <div class="hero-overlay-content">
+
       <div class="ganesha-badge">
         <img src="ganpati11.png" id="imgGanesha" alt="श्री गणेश">
       </div>
+
       <div class="shri-line">॥ श्री गणेशाय नमः ॥</div>
+
       <h1 class="hero-couple-title">
-        माधुरी पवार <span class="heart">&#21328;</span> मिलिंद जाधव
+        माधुरी <span class="heart">♥</span> मिलिंद
       </h1>
+
       <p class="scene-caption" id="sceneCaption">
         पाकळ्यांच्या साक्षीने उमललेला हा प्रेमाचा सिनेमॅटिक क्षण...
       </p>
 
       <div class="hero-controls">
+
         <div class="slide-dots" role="tablist" aria-label="फोटो निवडा">
           <button class="dot-btn active" data-slide="0" aria-label="फोटो १"></button>
           <button class="dot-btn" data-slide="1" aria-label="फोटो २"></button>
           <button class="dot-btn" data-slide="2" aria-label="फोटो ३"></button>
-          <button class="dot-btn" data-slide="3" aria-label="फोटो 4"></button>
+          <button class="dot-btn" data-slide="3" aria-label="फोटो ४"></button>
         </div>
-        <button class="burst-btn" id="confettiBurstBtn" type="button">🌸 पाकळ्या व कन्फेटी उधळा</button>
-        <a class="cta-primary" href="#muhurtSection">शुभमुहूर्त ↓</a>
+
+        <button class="burst-btn" id="confettiBurstBtn" type="button">
+          🌸 पाकळ्या व कन्फेटी उधळा
+        </button>
+
+        <a class="cta-primary" href="#muhurtSection">
+          शुभमुहूर्त ↓
+        </a>
+
       </div>
     </div>
   </header>
 
   <main>
-    <!-- कपल फोटोंची सिनेमॅटिक गॅलरी -->
+
     <section class="section" id="gallerySection">
+
       <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
+
       <h2>आमचे खास सिनेमॅटिक क्षण</h2>
+
       <p class="lead-copy">
-        फोटोवर क्लिक करून तो पूर्ण स्क्रीनवर पहा. आमच्या आयुष्यातील या सोनेरी क्षणांचे साक्षीदार होण्यासाठी आपले सहकुटुंब स्वागत आहे.
+        फोटोवर क्लिक करून तो पूर्ण स्क्रीनवर पहा.
+        आमच्या आयुष्यातील या सोनेरी क्षणांचे साक्षीदार होण्यासाठी
+        आपले सहकुटुंब स्वागत आहे.
       </p>
 
       <div class="reel-grid">
+
         <div class="reel-card" data-full="1.jpeg" data-cap="पाकळ्यांच्या साक्षीने... माधुरी व मिलिंद">
           <img src="1.jpeg" alt="कपल फोटो १" class="media-check">
           <div class="reel-label">पाकळ्यांच्या साक्षीने...</div>
         </div>
-        <div class="reel-card" data-full="2.jpeg" data-cap="प्रेमाचा मंगल स्पर्श... माधुरी व मिलिंद">
-          <img src="2.jpeg" alt="कपल फोटो २" class="media-check">
+
+        <div class="reel-card" data-full="5.jpeg" data-cap="प्रेमाचा मंगल स्पर्श... माधुरी व मिलिंद">
+          <img src="5.jpeg" alt="कपल फोटो २" class="media-check">
           <div class="reel-label">प्रेमाचा मंगल स्पर्श</div>
         </div>
+
         <div class="reel-card" data-full="3.jpeg" data-cap="आनंदाची पहिली चाहूल... माधुरी व मिलिंद">
           <img src="3.jpeg" alt="कपल फोटो ३" class="media-check">
           <div class="reel-label">आनंदाची पहिली चाहूल</div>
         </div>
+
       </div>
     </section>
 
-    <!-- स्क्रॅच मुहूर्त विभाग -->
-    <section class="section scratch-section" id="muhurtSection">
+    <section class="section" id="ceremonySection">
+
       <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
-      <h2>॥ विवाह मुहूर्त ॥</h2>
+
+      <h2>॥ शुभमंगल कार्यक्रम ॥</h2>
+
       <p class="lead-copy">
-        शुभमुहूर्ताचा दिनांक आणि वेळ पाहण्यासाठी सोनेरी कार्ड बोटाने किंवा माउसने खरवडा.
+        विवाह सोहळ्यापूर्वी आयोजित मंगलमय कार्यक्रम.
+      </p>
+
+      <div class="ceremony-grid">
+
+        <article class="ceremony-card">
+          <img src="sakharpuda.png" class="ceremony-icon-img customImg" alt="साखरपुडा">
+          <p class="ceremony-time">
+            सकाळी ०९:०० ते १०:३० वाजेपर्यंत
+          </p>
+        </article>
+
+        <article class="ceremony-card">
+          <img src="haldi.png" class="ceremony-icon-img customImg" alt="हळदी समारंभ">
+          <p class="ceremony-time">
+            सकाळी ११:०० वाजता
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section scratch-section" id="muhurtSection">
+
+      <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
+
+      <h2>॥ विवाह मुहूर्त ॥</h2>
+
+      <p class="lead-copy">
+        शुभमुहूर्ताचा दिनांक आणि वेळ पाहण्यासाठी
+        सोनेरी कार्ड बोटाने किंवा माउसने खरवडा.
       </p>
 
       <div class="scratch-wrap" id="scratchWrap">
+
         <div class="scratch-reveal is-concealed" id="scratchRevealContent">
+
           <span class="muhurt-tag">॥ गोरज शुभमुहूर्त ॥</span>
+
           <span class="date" id="hiddenDate"></span>
+
           <span class="time" id="hiddenTime"></span>
+
         </div>
+
         <canvas id="scratchCanvas" aria-label="मुहूर्त पाहण्यासाठी कार्ड खरवडा"></canvas>
+
       </div>
 
       <div class="scratch-actions">
-        <button class="btn-secondary" id="revealScratch" type="button">कार्ड उघडा</button>
-        <a class="btn-primary" href="#venueSection">विवाह स्थळ पाहा →</a>
+
+        <button class="btn-secondary" id="revealScratch" type="button">
+          कार्ड उघडा
+        </button>
+
+        <a class="btn-primary" href="#venueSection">
+          विवाह स्थळ पाहा →
+        </a>
+
       </div>
     </section>
 
-    <!-- विवाह स्थळ -->
     <section class="section" id="venueSection">
+
       <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
+
       <h2>॥ विवाह स्थळ ॥</h2>
+
       <div class="venue-card">
+
         <p class="venue-address">
-          <strong>शेतकरी मंगलम</strong><br>
+          <strong>शेतकरी मंगलम कार्यालय</strong><br>
           वाढे-पाटखळ रोड, वाढे, सातारा,<br>
           महाराष्ट्र – ४१५०११
         </p>
+
         <a
           class="btn-primary"
           href="https://www.google.com/maps/search/?api=1&amp;query=Shetkari+Mangalam,+Wadhe-Patkhal+Road,+Wadhe,+Satara,+Maharashtra+415011"
@@ -841,287 +986,425 @@
         >
           ⌖ गूगल नकाशावर स्थळ पहा
         </a>
+
       </div>
     </section>
 
     <section class="section closing">
+
       <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
-      <h2>आपल्या शुभ उपस्थितीने आमचा आनंद द्विगुणित होईल, हीच अपेक्षा!</h2>
+
+      <h2>
+        आपल्या शुभ उपस्थितीने आमचा आनंद द्विगुणित होईल,
+        हीच अपेक्षा!
+      </h2>
+
       <p>
-        आपली उपस्थिती, प्रेम आणि मंगलमय शुभाशीर्वाद हीच आमच्यासाठी अनमोल भेट.
+        आपली उपस्थिती, प्रेम आणि मंगलमय शुभाशीर्वाद
+        हीच आमच्यासाठी अनमोल भेट.
       </p>
-      <p><strong>॥ सदैव आपलेच ॥ — पवार व जाधव परिवार</strong></p>
+
+      <p>
+        <strong>॥ सदैव आपलेच ॥ — पवार व जाधव परिवार</strong>
+      </p>
+
     </section>
+
   </main>
 
   <footer>
     <strong>॥ शुभमंगल सावधान ॥</strong>
-    <p>माधुरी पवार &#21328; मिलिंद जाधव</p>
+    <p>माधुरी पवार ♥ मिलिंद जाधव</p>
   </footer>
 
-  <!-- लाईटबॉक्स मोडल -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="मोठा फोटो">
+
     <div class="lightbox-box">
-      <button class="close-lightbox" id="closeLightbox" type="button" aria-label="बंद करा">✕</button>
+
+      <button class="close-lightbox" id="closeLightbox" type="button" aria-label="बंद करा">
+        ✕
+      </button>
+
       <img id="lightboxImg" src="" alt="">
+
       <div class="lightbox-caption" id="lightboxCaption"></div>
+
     </div>
   </div>
 
-  <!-- MP3 गाण्याची फाईल (योग्य नाव/मार्ग टाका) -->
-  <audio id="weddingAudio" src="aali-lagin-sarai.mp3" loop preload="none"></audio>
+  <!-- MP3 MUSIC -->
+  <audio
+    id="weddingAudio"
+    src="aali-lagin-sarai.mp3"
+    loop
+    preload="auto"
+    playsinline>
+  </audio>
 
   <script>
-    /* मुहूर्त तपशील */
-    const MUHURT_DATE = "कृपया तारीख भरा";
-    const MUHURT_TIME = "सायं. ०५:१५ वा. (गोरज मुहूर्त)";
+
+    /* =========================================
+       MUHURT DETAILS
+    ========================================= */
+
+    const MUHURT_DATE = "रविवार, २७ डिसेंबर २०२६";
+    const MUHURT_TIME = "दुपारी ०३:१६ वाजता";
 
     document.getElementById("hiddenDate").textContent = MUHURT_DATE;
     document.getElementById("hiddenTime").textContent = MUHURT_TIME;
 
-    /* कॅनव्हासवरून झेंडू तोरण व रांगोळी */
+
+    /* =========================================
+       CANVAS GRAPHICS
+    ========================================= */
+
     function renderGraphic(width, height, drawFn) {
+
       const c = document.createElement("canvas");
+
       c.width = width;
       c.height = height;
+
       drawFn(c.getContext("2d"), width, height);
+
       return c.toDataURL("image/png");
     }
 
     function drawMarigold(g, cx, cy, r, c1, c2, hi) {
+
       for (let i = 0; i < 16; i++) {
+
         const a = (Math.PI * 2 * i) / 16;
+
         g.save();
         g.translate(cx, cy);
         g.rotate(a);
+
         g.beginPath();
         g.moveTo(0, -r * 0.2);
         g.quadraticCurveTo(-r * 0.25, -r * 0.9, 0, -r);
         g.quadraticCurveTo(r * 0.25, -r * 0.9, 0, -r * 0.2);
+
         g.fillStyle = i % 2 === 0 ? c1 : c2;
         g.fill();
+
         g.restore();
       }
+
       g.beginPath();
       g.arc(cx, cy, r * 0.45, 0, Math.PI * 2);
       g.fillStyle = hi;
       g.fill();
     }
 
-    document.getElementById("imgGarland").src = renderGraphic(1400, 140, (g, w) => {
-      const arches = 4;
-      const aw = w / arches;
-      for (let a = 0; a < arches; a++) {
-        const x0 = a * aw;
-        const x1 = x0 + aw;
-        g.beginPath();
-        g.moveTo(x0, 10);
-        g.quadraticCurveTo((x0 + x1) / 2, 118, x1, 10);
-        g.strokeStyle = "#f6dc96";
-        g.lineWidth = 4;
-        g.stroke();
 
-        for (let i = 0; i <= 10; i++) {
-          const t = i / 10;
-          const fx = x0 + t * aw;
-          const fy = 10 + 4 * t * (1 - t) * 54;
-          drawMarigold(g, fx, fy, 17, "#fb8c00", "#fdd835", "#fff59d");
-        }
-      }
-    });
+    /* Garland */
 
-    document.getElementById("imgHeroRangoli").src = renderGraphic(560, 560, (g, w, h) => {
-      g.translate(w / 2, h / 2);
-      const rings = [
-        { count: 20, rad: 215, size: 22, c1: "#f7a8be", c2: "#d9c5f2" },
-        { count: 14, rad: 155, size: 20, c1: "#ffb74d", c2: "#ffd54f" },
-        { count: 8,  rad: 90,  size: 18, c1: "#f7a8be", c2: "#ffd54f" }
-      ];
-      rings.forEach((rg) => {
-        for (let i = 0; i < rg.count; i++) {
-          const ang = (Math.PI * 2 * i) / rg.count;
-          drawMarigold(g, Math.cos(ang) * rg.rad, Math.sin(ang) * rg.rad, rg.size, rg.c1, rg.c2, "#fff8e1");
+    document.getElementById("imgGarland").src =
+      renderGraphic(1400, 140, (g, w) => {
+
+        const arches = 4;
+        const aw = w / arches;
+
+        for (let a = 0; a < arches; a++) {
+
+          const x0 = a * aw;
+          const x1 = x0 + aw;
+
+          g.beginPath();
+          g.moveTo(x0, 10);
+          g.quadraticCurveTo((x0 + x1) / 2, 118, x1, 10);
+          g.strokeStyle = "#f6dc96";
+          g.lineWidth = 4;
+          g.stroke();
+
+          for (let i = 0; i <= 10; i++) {
+
+            const t = i / 10;
+            const fx = x0 + t * aw;
+            const fy = 10 + 4 * t * (1 - t) * 54;
+
+            drawMarigold(
+              g, fx, fy, 17,
+              "#fb8c00", "#fdd835", "#fff59d"
+            );
+          }
         }
       });
-    });
+
+
+    /* Rangoli */
+
+    document.getElementById("imgHeroRangoli").src =
+      renderGraphic(560, 560, (g, w, h) => {
+
+        g.translate(w / 2, h / 2);
+
+        const rings = [
+          { count: 20, rad: 215, size: 22, c1: "#f7a8be", c2: "#d9c5f2" },
+          { count: 14, rad: 155, size: 20, c1: "#ffb74d", c2: "#ffd54f" },
+          { count: 8, rad: 90, size: 18, c1: "#f7a8be", c2: "#ffd54f" }
+        ];
+
+        rings.forEach((rg) => {
+
+          for (let i = 0; i < rg.count; i++) {
+
+            const ang = (Math.PI * 2 * i) / rg.count;
+
+            drawMarigold(
+              g,
+              Math.cos(ang) * rg.rad,
+              Math.sin(ang) * rg.rad,
+              rg.size,
+              rg.c1,
+              rg.c2,
+              "#fff8e1"
+            );
+          }
+        });
+      });
+
+
+    /* Image fallback */
 
     const fallbackImg = renderGraphic(600, 800, (g, w, h) => {
+
       const bg = g.createLinearGradient(0, 0, w, h);
+
       bg.addColorStop(0, "#fce7f0");
       bg.addColorStop(0.5, "#efe5fa");
       bg.addColorStop(1, "#fde8d7");
+
       g.fillStyle = bg;
       g.fillRect(0, 0, w, h);
+
       drawMarigold(g, w / 2, h / 2, 110, "#f7a8be", "#ffd54f", "#fff");
     });
 
     document.querySelectorAll(".media-check").forEach((img) => {
+
       img.addEventListener("error", () => {
-        if (img.src !== fallbackImg) img.src = fallbackImg;
+
+        if (img.src !== fallbackImg) {
+          img.src = fallbackImg;
+        }
+
       });
+
     });
 
-    /* सनई-चौघडा म्युझिक: MP3 प्लेयर + Web Audio फॉल बॅक */
+
+    /* =========================================
+       MUSIC PLAYER - UPDATED
+    ========================================= */
+
     const musicBtn = document.getElementById("musicBtn");
     const weddingAudio = document.getElementById("weddingAudio");
 
-    let audioCtx = null;
-    let musicTimer = null;
     let musicPlaying = false;
-    let usingMp3 = false;
-
-    const shehnaiNotes = [
-      293.66, 329.63, 392.00, 440.00,
-      493.88, 440.00, 392.00, 329.63,
-      293.66, 440.00, 587.33, 493.88,
-      440.00, 392.00, 329.63, 293.66
-    ];
-    let stepIndex = 0;
-
-    function playShehnaiStep() {
-      if (!audioCtx || !musicPlaying || usingMp3) return;
-      const now = audioCtx.currentTime;
-      const freq = shehnaiNotes[stepIndex % shehnaiNotes.length];
-
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
-      const gain = audioCtx.createGain();
-
-      osc1.type = "sawtooth";
-      osc2.type = "triangle";
-      osc1.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq * 1.5, now);
-
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(freq * 2.2, now);
-      filter.Q.setValueAtTime(2.6, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.055, now + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
-
-      osc1.connect(filter);
-      osc2.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + 0.46);
-      osc2.stop(now + 0.46);
-
-      if (stepIndex % 2 === 0) {
-        const drumOsc = audioCtx.createOscillator();
-        const drumGain = audioCtx.createGain();
-        drumOsc.type = "sine";
-        const isDeep = stepIndex % 4 === 0;
-        drumOsc.frequency.setValueAtTime(isDeep ? 98 : 146.83, now);
-        drumOsc.frequency.exponentialRampToValueAtTime(isDeep ? 48 : 73.42, now + 0.22);
-
-        drumGain.gain.setValueAtTime(0.14, now);
-        drumGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-
-        drumOsc.connect(drumGain);
-        drumGain.connect(audioCtx.destination);
-        drumOsc.start(now);
-        drumOsc.stop(now + 0.25);
-      }
-
-      stepIndex++;
-    }
-
-    function startSynthFallback() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      usingMp3 = false;
-      playShehnaiStep();
-      if (!musicTimer) {
-        musicTimer = setInterval(playShehnaiStep, 460);
-      }
-    }
+    let musicStarting = false;
 
     function setPlayingUi(playing) {
+
       musicPlaying = playing;
+
       musicBtn.classList.toggle("active-music", playing);
-      musicBtn.setAttribute("aria-pressed", String(playing));
-      musicBtn.textContent = playing ? "🔊 सनई सुरू" : "🎶 सनई-चौघडा";
+
+      musicBtn.setAttribute(
+        "aria-pressed",
+        String(playing)
+      );
+
+      musicBtn.textContent = playing
+        ? "🔊 सनई सुरू"
+        : "🎶 सनई-चौघडा";
     }
+
 
     async function startMusic() {
-      setPlayingUi(true);
 
-      if (weddingAudio && weddingAudio.getAttribute("src")) {
-        try {
-          usingMp3 = true;
-          await weddingAudio.play();
-          return;
-        } catch (err) {
-          usingMp3 = false;
-        }
+      if (musicPlaying || musicStarting) {
+        return;
       }
 
-      startSynthFallback();
+      musicStarting = true;
+
+      try {
+
+        weddingAudio.volume = 0.8;
+
+        await weddingAudio.play();
+
+        setPlayingUi(true);
+
+        console.log("Wedding music started successfully.");
+
+      } catch (error) {
+
+        setPlayingUi(false);
+
+        console.error("Music playback failed:", error);
+
+      } finally {
+
+        musicStarting = false;
+      }
     }
+
 
     function stopMusic() {
+
+      weddingAudio.pause();
+
       setPlayingUi(false);
-
-      if (weddingAudio && !weddingAudio.paused) {
-        weddingAudio.pause();
-      }
-
-      if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = null;
-      }
     }
 
-    weddingAudio?.addEventListener("error", () => {
-      if (musicPlaying && usingMp3) {
-        startSynthFallback();
+
+    /* Manual music button */
+
+    musicBtn.addEventListener("click", function () {
+
+      if (musicPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
       }
+
     });
 
-    musicBtn.addEventListener("click", () => {
-      if (musicPlaying) stopMusic();
-      else startMusic();
+
+    /* IMPORTANT:
+       First user interaction starts music automatically.
+       Browser autoplay restrictions still apply.
+    */
+
+    document.addEventListener(
+      "pointerdown",
+      function startMusicOnFirstInteraction() {
+
+        if (!musicPlaying && !musicStarting) {
+          startMusic();
+        }
+
+      },
+      { once: true }
+    );
+
+
+    /* Keyboard interaction fallback */
+
+    document.addEventListener(
+      "keydown",
+      function startMusicOnFirstKey() {
+
+        if (!musicPlaying && !musicStarting) {
+          startMusic();
+        }
+
+      },
+      { once: true }
+    );
+
+
+    weddingAudio.addEventListener("play", function () {
+      setPlayingUi(true);
     });
 
-    /* हिरो स्लाइडशो */
-    const slides = Array.from(document.querySelectorAll(".hero-slide"));
-    const dots = Array.from(document.querySelectorAll(".dot-btn"));
+    weddingAudio.addEventListener("pause", function () {
+      setPlayingUi(false);
+    });
+
+    weddingAudio.addEventListener("error", function () {
+
+      console.error(
+        "MP3 file not found or unsupported:",
+        weddingAudio.error
+      );
+
+      setPlayingUi(false);
+    });
+
+
+    /* =========================================
+       HERO SLIDESHOW
+    ========================================= */
+
+    const slides = Array.from(
+      document.querySelectorAll(".hero-slide")
+    );
+
+    const dots = Array.from(
+      document.querySelectorAll(".dot-btn")
+    );
+
     const sceneCaption = document.getElementById("sceneCaption");
-    const toggleSlideshowBtn = document.getElementById("toggleSlideshow");
+
+    const toggleSlideshowBtn =
+      document.getElementById("toggleSlideshow");
+
     let currentSlide = 0;
     let slideshowRunning = true;
 
+
     function goToSlide(idx) {
+
       currentSlide = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
-      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+
+      slides.forEach((s, i) => {
+        s.classList.toggle("active", i === currentSlide);
+      });
+
+      dots.forEach((d, i) => {
+        d.classList.toggle("active", i === currentSlide);
+      });
+
       const cap = slides[currentSlide].dataset.caption;
-      if (cap && sceneCaption) sceneCaption.textContent = cap;
+
+      if (cap && sceneCaption) {
+        sceneCaption.textContent = cap;
+      }
     }
 
+
     dots.forEach((dot) => {
-      dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide)));
+
+      dot.addEventListener("click", () => {
+
+        goToSlide(Number(dot.dataset.slide));
+
+      });
+
     });
+
 
     setInterval(() => {
-      if (slideshowRunning) goToSlide(currentSlide + 1);
+
+      if (slideshowRunning) {
+        goToSlide(currentSlide + 1);
+      }
+
     }, 4500);
 
+
     toggleSlideshowBtn.addEventListener("click", () => {
+
       slideshowRunning = !slideshowRunning;
-      toggleSlideshowBtn.textContent = slideshowRunning ? "⏸ थांबवा" : "▶ सुरू करा";
+
+      toggleSlideshowBtn.textContent = slideshowRunning
+        ? "⏸ थांबवा"
+        : "▶ सुरू करा";
+
     });
 
-    /* अखंड पडणाऱ्या पाकळ्या व कन्फेटी */
-    const ambientLayer = document.getElementById("ambientConfetti");
+
+    /* =========================================
+       AMBIENT PETALS AND CONFETTI
+    ========================================= */
+
+    const ambientLayer =
+      document.getElementById("ambientConfetti");
+
     const petalPalette = [
       ["#f7a8be", "#d46284"],
       ["#ffb74d", "#e67e22"],
@@ -1129,150 +1412,354 @@
       ["#ffc2d4", "#e05780"]
     ];
 
+
     for (let i = 0; i < 24; i++) {
+
       const el = document.createElement("div");
+
       const isConfetti = i % 4 === 0;
-      el.className = `ambient-piece ${isConfetti ? "ambient-confetti" : "ambient-petal"}`;
-      const [c1, c2] = petalPalette[i % petalPalette.length];
-      el.style.setProperty("--x", `${(i * 4.3 + Math.random() * 4) % 98}%`);
-      el.style.setProperty("--sz", `${11 + (i % 6) * 2.5}px`);
-      el.style.setProperty("--fall-dur", `${7.5 + (i % 5) * 1.8}s`);
-      el.style.setProperty("--delay", `${-(i * 0.65)}s`);
-      el.style.setProperty("--drift", `${(i % 2 === 0 ? 1 : -1) * (35 + (i % 4) * 22)}px`);
-      el.style.setProperty("--c1", c1);
-      el.style.setProperty("--c2", c2);
+
+      el.className =
+        `ambient-piece ${isConfetti ? "ambient-confetti" : "ambient-petal"}`;
+
+      const colors = petalPalette[i % petalPalette.length];
+
+      el.style.setProperty(
+        "--x",
+        `${(i * 4.3 + Math.random() * 4) % 98}%`
+      );
+
+      el.style.setProperty(
+        "--sz",
+        `${11 + (i % 6) * 2.5}px`
+      );
+
+      el.style.setProperty(
+        "--fall-dur",
+        `${7.5 + (i % 5) * 1.8}s`
+      );
+
+      el.style.setProperty(
+        "--delay",
+        `${-(i * 0.65)}s`
+      );
+
+      el.style.setProperty(
+        "--drift",
+        `${(i % 2 === 0 ? 1 : -1) * (35 + (i % 4) * 22)}px`
+      );
+
+      el.style.setProperty("--c1", colors[0]);
+      el.style.setProperty("--c2", colors[1]);
+
       ambientLayer.appendChild(el);
     }
 
-    /* पाकळी व कन्फेटी ब्लास्ट */
+
+    /* =========================================
+       PETAL AND CONFETTI BLAST
+    ========================================= */
+
     const petalBurst = document.getElementById("petalBurst");
 
+
     function triggerPetalBurst(count = 36) {
+
       for (let i = 0; i < count; i++) {
+
         const piece = document.createElement("div");
+
         const isConfetti = i % 3 === 0;
-        piece.className = `burst-piece ${isConfetti ? "burst-confetti" : "burst-petal"}`;
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+
+        piece.className =
+          `burst-piece ${isConfetti ? "burst-confetti" : "burst-petal"}`;
+
+        const angle =
+          (Math.PI * 2 * i) / count +
+          (Math.random() - 0.5) * 0.35;
+
         const distMid = 80 + Math.random() * 140;
         const distEnd = 220 + Math.random() * 280;
-        const [c1, c2] = petalPalette[i % petalPalette.length];
 
-        piece.style.setProperty("--bx", `${Math.cos(angle) * distMid}px`);
-        piece.style.setProperty("--by", `${Math.sin(angle) * distMid - 40}px`);
-        piece.style.setProperty("--ex", `${Math.cos(angle) * distEnd}px`);
-        piece.style.setProperty("--ey", `${Math.sin(angle) * distEnd + 140}px`);
-        piece.style.setProperty("--size", `${12 + Math.random() * 10}px`);
-        piece.style.setProperty("--dur", `${1.6 + Math.random() * 1.1}s`);
-        piece.style.setProperty("--c1", c1);
-        piece.style.setProperty("--c2", c2);
+        const colors = petalPalette[i % petalPalette.length];
+
+        piece.style.setProperty(
+          "--bx",
+          `${Math.cos(angle) * distMid}px`
+        );
+
+        piece.style.setProperty(
+          "--by",
+          `${Math.sin(angle) * distMid - 40}px`
+        );
+
+        piece.style.setProperty(
+          "--ex",
+          `${Math.cos(angle) * distEnd}px`
+        );
+
+        piece.style.setProperty(
+          "--ey",
+          `${Math.sin(angle) * distEnd + 140}px`
+        );
+
+        piece.style.setProperty(
+          "--size",
+          `${12 + Math.random() * 10}px`
+        );
+
+        piece.style.setProperty(
+          "--dur",
+          `${1.6 + Math.random() * 1.1}s`
+        );
+
+        piece.style.setProperty("--c1", colors[0]);
+        piece.style.setProperty("--c2", colors[1]);
 
         petalBurst.appendChild(piece);
-        setTimeout(() => piece.remove(), 2900);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 2900);
+
       }
     }
 
-    document.getElementById("confettiBurstBtn").addEventListener("click", () => triggerPetalBurst(42));
 
-    /* स्क्रॅच मुहूर्त कार्ड */
-    const scratchWrap = document.getElementById("scratchWrap");
-    const scratchRevealContent = document.getElementById("scratchRevealContent");
-    const scratchCanvas = document.getElementById("scratchCanvas");
-    const revealBtn = document.getElementById("revealScratch");
+    document
+      .getElementById("confettiBurstBtn")
+      .addEventListener("click", () => {
+        triggerPetalBurst(42);
+      });
+
+
+    /* =========================================
+       SCRATCH MUHURT CARD
+    ========================================= */
+
+    const scratchWrap =
+      document.getElementById("scratchWrap");
+
+    const scratchRevealContent =
+      document.getElementById("scratchRevealContent");
+
+    const scratchCanvas =
+      document.getElementById("scratchCanvas");
+
+    const revealBtn =
+      document.getElementById("revealScratch");
+
     const sCtx = scratchCanvas.getContext("2d");
+
     let isDrawing = false;
     let isRevealed = false;
 
+
     function initScratchFoil() {
+
       const rect = scratchWrap.getBoundingClientRect();
+
       scratchCanvas.width = Math.max(1, Math.floor(rect.width));
       scratchCanvas.height = Math.max(1, Math.floor(rect.height));
 
       sCtx.globalCompositeOperation = "source-over";
-      const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+      const grad = sCtx.createLinearGradient(
+        0,
+        0,
+        scratchCanvas.width,
+        scratchCanvas.height
+      );
+
       grad.addColorStop(0, "#d49b38");
       grad.addColorStop(0.5, "#f6dc96");
       grad.addColorStop(1, "#b87b22");
+
       sCtx.fillStyle = grad;
-      sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+      sCtx.fillRect(
+        0,
+        0,
+        scratchCanvas.width,
+        scratchCanvas.height
+      );
 
       sCtx.fillStyle = "#5b203a";
+
       sCtx.font = "bold 20px 'Hind', sans-serif";
+
       sCtx.textAlign = "center";
       sCtx.textBaseline = "middle";
-      sCtx.fillText("✨ मुहूर्त पाहण्यासाठी येथे खरवडा ✨", scratchCanvas.width / 2, scratchCanvas.height / 2);
+
+      sCtx.fillText(
+        "✨ मुहूर्त पाहण्यासाठी येथे खरवडा ✨",
+        scratchCanvas.width / 2,
+        scratchCanvas.height / 2
+      );
     }
 
+
     function openMuhurtCard() {
+
       if (isRevealed) return;
+
       isRevealed = true;
+
       scratchRevealContent.classList.remove("is-concealed");
+
       scratchWrap.classList.add("card-opened");
+
       scratchCanvas.classList.add("scratched");
+
       triggerPetalBurst(28);
     }
 
+
     function scratchAt(clientX, clientY) {
+
       if (isRevealed) return;
+
       const rect = scratchCanvas.getBoundingClientRect();
+
       const x = clientX - rect.left;
       const y = clientY - rect.top;
 
       sCtx.globalCompositeOperation = "destination-out";
+
       sCtx.beginPath();
+
       sCtx.arc(x, y, 26, 0, Math.PI * 2);
+
       sCtx.fill();
 
-      const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      const imgData = sCtx.getImageData(
+        0,
+        0,
+        scratchCanvas.width,
+        scratchCanvas.height
+      ).data;
+
       let transparentPixels = 0;
+
       for (let i = 3; i < imgData.length; i += 16) {
-        if (imgData[i] === 0) transparentPixels++;
+
+        if (imgData[i] === 0) {
+          transparentPixels++;
+        }
       }
-      const ratio = transparentPixels / (imgData.length / 16);
-      if (ratio > 0.42) openMuhurtCard();
+
+      const ratio =
+        transparentPixels / (imgData.length / 16);
+
+      if (ratio > 0.42) {
+        openMuhurtCard();
+      }
     }
 
+
     initScratchFoil();
+
+
     window.addEventListener("resize", () => {
-      if (!isRevealed) initScratchFoil();
+
+      if (!isRevealed) {
+        initScratchFoil();
+      }
+
     });
 
+
     scratchCanvas.addEventListener("pointerdown", (e) => {
+
       isDrawing = true;
+
+      scratchCanvas.setPointerCapture(e.pointerId);
+
       scratchAt(e.clientX, e.clientY);
+
     });
+
+
     scratchCanvas.addEventListener("pointermove", (e) => {
-      if (isDrawing) scratchAt(e.clientX, e.clientY);
+
+      if (isDrawing) {
+        scratchAt(e.clientX, e.clientY);
+      }
+
     });
+
+
     window.addEventListener("pointerup", () => {
       isDrawing = false;
     });
+
+
     revealBtn.addEventListener("click", openMuhurtCard);
 
-    /* लाईटबॉक्स */
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxCaption = document.getElementById("lightboxCaption");
-    const closeLightboxBtn = document.getElementById("closeLightbox");
+
+    /* =========================================
+       PHOTO LIGHTBOX
+    ========================================= */
+
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const lightboxImg =
+      document.getElementById("lightboxImg");
+
+    const lightboxCaption =
+      document.getElementById("lightboxCaption");
+
+    const closeLightboxBtn =
+      document.getElementById("closeLightbox");
+
 
     document.querySelectorAll(".reel-card").forEach((card) => {
+
       card.addEventListener("click", () => {
-        lightboxImg.src = card.dataset.full || card.querySelector("img").src;
-        lightboxCaption.textContent = card.dataset.cap || "";
+
+        lightboxImg.src =
+          card.dataset.full || card.querySelector("img").src;
+
+        lightboxCaption.textContent =
+          card.dataset.cap || "";
+
         lightbox.classList.add("open");
+
       });
+
     });
+
 
     function closeLightbox() {
       lightbox.classList.remove("open");
     }
 
-    closeLightboxBtn.addEventListener("click", closeLightbox);
+
+    closeLightboxBtn.addEventListener(
+      "click",
+      closeLightbox
+    );
+
+
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
+
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+
     });
+
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
+
+      if (e.key === "Escape") {
+        closeLightbox();
+      }
+
     });
+
   </script>
+
 </body>
 </html>
