@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b203a">
+  <title>माधुरी पवार ♥ मिलिंद जाधव — शुभविवाह सोहळा</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fff9f3;
+      --blush: #fce7f0;
+      --lilac: #efe5fa;
+      --peach: #fde8d7;
+      --plum: #5b203a;
+      --plum-dark: #2c0b19;
+      --gold: #d49b38;
+      --gold-light: #f6dc96;
+      --ink: #381b26;
+      --muted: #734e5c;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, var(--blush) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, var(--lilac) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, var(--peach) 0%, transparent 46%),
+        var(--cream);
+      font-family: "Hind", sans-serif;
+      overflow-x: hidden;
+    }
+
+    button, a, input { font: inherit; }
+
+    /* अखंड पडणारी फुलांची पाकळी व कन्फेटी लेयर */
+    .ambient-confetti-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-piece {
+      position: absolute;
+      top: -28px;
+      left: var(--x, 50%);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: ambient-fall var(--fall-dur, 9s) linear var(--delay, 0s) infinite;
+    }
+
+    .ambient-petal {
+      width: var(--sz, 14px);
+      height: calc(var(--sz, 14px) * 1.45);
+      border-radius: 85% 12% 85% 12%;
+      background: linear-gradient(145deg, var(--c1, #f7a8be), var(--c2, #d46284));
+      box-shadow: 0 2px 6px rgba(91, 32, 58, 0.14);
+    }
+
+    .ambient-confetti {
+      width: calc(var(--sz, 12px) * 0.75);
+      height: calc(var(--sz, 12px) * 1.25);
+      border-radius: 2px;
+      background: linear-gradient(135deg, #fff1b8, #d49b38);
+      box-shadow: 0 0 8px rgba(246, 220, 150, 0.55);
+    }
+
+    /* सिनेमॅटिक टॉप बार */
+    .cinema-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(44, 11, 25, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(246, 220, 150, 0.28);
+      color: #fff8f0;
+    }
+
+    .brand-tag {
+      font-family: "Tiro Devanagari Marathi", serif;
+      font-size: 1rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(246, 220, 150, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff9f2;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .pill-btn.active-music {
+      background: linear-gradient(135deg, #d49b38, #9e6718);
+      color: #fffdf9;
+      border-color: #fff1b8;
+    }
+
+    .pill-btn:hover {
+      background: rgba(246, 220, 150, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* झुलणारे झेंडू व आंब्याच्या पानांचे तोरण */
+    .garland-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+      height: 112px;
+      display: flex;
+      justify-content: center;
+      -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+    }
+
+    .garland-img {
+      width: 100%;
+      min-width: 960px;
+      height: 112px;
+      object-fit: cover;
+      filter: drop-shadow(0 10px 16px rgba(20, 4, 11, 0.45));
+      transform-origin: top center;
+      animation: garland-sway 4.2s ease-in-out infinite alternate;
+    }
+
+    /* सिनेमॅटिक हिरो स्टेज */
+    .cinema-hero {
+      position: relative;
+      min-height: 92svh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--plum-dark);
+      color: #fffaf4;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+      overflow: hidden;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.02);
+      transition: transform 7s ease-out;
+    }
+
+    .hero-slide.active img {
+      transform: scale(1.1);
+    }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(246, 220, 150, 0.16), transparent 52%),
+        linear-gradient(
+          to bottom,
+          rgba(28, 7, 16, 0.52) 0%,
+          rgba(44, 11, 25, 0.22) 45%,
+          rgba(25, 6, 14, 0.9) 100%
+        );
+    }
+
+    .film-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: radial-gradient(#fff 0.65px, transparent 0.65px);
+      background-size: 3px 3px;
+    }
+
+    .hero-rangoli {
+      position: absolute;
+      width: min(560px, 120vw);
+      height: min(560px, 120vw);
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      opacity: 0.22;
+      pointer-events: none;
+      border-radius: 50%;
+      -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 75%);
+      mask-image: radial-gradient(circle, #000 45%, transparent 75%);
+      animation: rangoli-spin 60s linear infinite;
+    }
+
+    .hero-overlay-content {
+      position: relative;
+      z-index: 5;
+      width: min(760px, 100%);
+      padding: 48px 20px 36px;
+      text-align: center;
+    }
+
+    .ganesha-badge {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 8px;
+      overflow: hidden;
+    }
+
+    .ganesha-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shri-line {
+      color: var(--gold-light);
+      font-family: "Tiro Devanagari Marathi", serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-couple-title {
+      margin: 6px 0;
+      font-family: "Tiro Devanagari Marathi", serif;
+      font-size: clamp(2.1rem, 8vw, 3.8rem);
+      line-height: 1.2;
+      color: #fffdf9;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-couple-title span.heart {
+      color: #ff9ebb;
+      margin: 0 8px;
+    }
+
+    .scene-caption {
+      margin: 8px auto 16px;
+      max-width: 540px;
+      font-size: 1.05rem;
+      color: #fcebf3;
+      min-height: 1.6em;
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slide-dots {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .dot-btn.active {
+      background: var(--gold-light);
+      transform: scale(1.3);
+    }
+
+    .cta-primary, .burst-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #8b3658, var(--plum));
+      color: #fffdf9;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .burst-btn {
+      background: linear-gradient(135deg, #d49b38, #9c6416);
+    }
+
+    .cta-primary:hover, .burst-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* सर्वसाधारण विभाग */
+    .section {
+      position: relative;
+      padding: 68px 18px;
+      text-align: center;
+    }
+
+    .ornament {
+      color: #b37a2e;
+      font-size: 1.55rem;
+      letter-spacing: 0.35em;
+    }
+
+    .section h2 {
+      margin: 12px 0;
+      color: var(--plum);
+      font: clamp(1.8rem, 6vw, 2.55rem) "Tiro Devanagari Marathi", serif;
+    }
+
+    .lead-copy {
+      max-width: 680px;
+      margin: 12px auto 0;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+
+    /* ४ फोटोंची सिनेमॅटिक रील गॅलरी */
+    .reel-grid {
+      max-width: 980px;
+      margin: 30px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .reel-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 155, 56, 0.55);
+      background: #fffdf9;
+      box-shadow: 0 14px 32px rgba(91, 32, 58, 0.12);
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .reel-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 42px rgba(91, 32, 58, 0.2);
+    }
+
+    .reel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .reel-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 14px 12px;
+      background: linear-gradient(to top, rgba(38, 9, 21, 0.86), transparent);
+      color: #fffaf2;
+      font-family: "Tiro Devanagari Marathi", serif;
+      font-size: 1.05rem;
+    }
+
+    /* निमंत्रण कार्ड्स गॅलरी */
+    .cards-section {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(239, 229, 250, 0.72), transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(252, 231, 240, 0.72), transparent 50%),
+        var(--cream);
+    }
+
+    .cards-grid {
+      max-width: 980px;
+      margin: 28px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card-tile {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 155, 56, 0.65);
+      background: #fffdf9;
+      box-shadow: 0 12px 28px rgba(91, 32, 58, 0.1);
+      aspect-ratio: 9 / 16;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .card-tile:hover {
+      transform: translateY(-6px);
+    }
+
+    .card-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* स्क्रॅच मुहूर्त कार्ड */
+    .scratch-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scratch-wrap {
+      width: min(500px, 100%);
+      height: 225px;
+      position: relative;
+      margin: 22px auto 0;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      border-radius: 24px;
+      background: #fffdf9;
+      box-shadow: 0 16px 40px rgba(91, 32, 58, 0.12);
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.35s ease, box-shadow 0.45s ease;
+    }
+
+    .scratch-wrap.card-opened {
+      transform: scale(1.02);
+      box-shadow: 0 20px 46px rgba(179, 122, 46, 0.25);
+    }
+
+    .scratch-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at top right, var(--blush), transparent 52%),
+        radial-gradient(circle at bottom left, var(--lilac), transparent 52%),
+        #fffdf9;
+    }
+
+    .scratch-reveal.is-concealed .date,
+    .scratch-reveal.is-concealed .time,
+    .scratch-reveal.is-concealed .muhurt-tag {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .muhurt-tag {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #a36c24;
+    }
+
+    .scratch-reveal .date {
+      color: var(--plum);
+      font: clamp(1.7rem, 7vw, 2.5rem) "Tiro Devanagari Marathi", serif;
+    }
+
+    .scratch-reveal .time {
+      color: #8c5920;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #scratchCanvas.scratched {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .scratch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border: 1px solid #c59642;
+      border-radius: 999px;
+      color: var(--plum);
+      background: #fffdf9;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: 1px solid var(--plum);
+      border-radius: 999px;
+      color: #fffdf9;
+      background: linear-gradient(135deg, #742b48, var(--plum));
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(91, 32, 58, 0.25);
+    }
+
+    /* पाकळी व कन्फेटी ब्लास्ट */
+    .petal-burst {
+      position: fixed;
+      z-index: 35;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .burst-piece {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.25);
+      animation: petal-blast var(--dur, 2.2s) cubic-bezier(0.16, 0.88, 0.28, 1) forwards;
+    }
+
+    .burst-petal {
+      width: var(--size, 15px);
+      height: calc(var(--size, 15px) * 1.48);
+      border-radius: 85% 12% 85% 12%;
+      background: linear-gradient(145deg, var(--c1, #f7a8be), var(--c2, #d46284));
+    }
+
+    .burst-confetti {
+      width: calc(var(--size, 14px) * 0.72);
+      height: calc(var(--size, 14px) * 1.25);
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--c1, #ffe082), var(--c2, #d49b38));
+    }
+
+    /* स्थळ व शेअर */
+    .venue-card {
+      max-width: 650px;
+      margin: 24px auto 0;
+      padding: 30px 20px;
+      border: 1.5px solid rgba(212, 155, 56, 0.6);
+      border-radius: 24px;
+      background: #fffdf9;
+      box-shadow: 0 14px 36px rgba(91, 32, 58, 0.08);
+    }
+
+    .venue-address {
+      color: var(--plum);
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .sender-section {
+      background:
+        radial-gradient(circle at 15% 25%, var(--lilac) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, var(--peach) 0%, transparent 50%),
+        var(--cream);
+    }
+
+    .sender-label {
+      display: block;
+      margin: 20px 0 8px;
+      color: var(--plum);
+      font-weight: 600;
+    }
+
+    .sender-input {
+      width: min(440px, 100%);
+      padding: 12px 16px;
+      border: 1.5px solid rgba(212, 155, 56, 0.75);
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fffdf9;
+    }
+
+    .sender-preview {
+      width: min(520px, 100%);
+      margin: 18px auto;
+      padding: 18px;
+      border: 1.5px solid rgba(212, 155, 56, 0.55);
+      border-radius: 18px;
+      color: var(--plum);
+      background: #fffdf9;
+      font: 1.12rem/1.8 "Tiro Devanagari Marathi", serif;
+    }
+
+    .whatsapp-btn {
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #168c4b;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .closing {
+      color: #fff8f2;
+      background: linear-gradient(160deg, #5b203a 0%, #340e1f 100%);
+    }
+
+    .closing h2 { color: var(--gold-light); }
+    .closing p { max-width: 640px; margin: 14px auto; line-height: 1.9; }
+
+    footer {
+      padding: 16px;
+      color: #f4dce6;
+      background: #240814;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    /* लाईटबॉक्स */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(18, 4, 10, 0.88);
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-box {
+      position: relative;
+      max-width: min(92vw, 560px);
+      max-height: 88svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 76svh;
+      border-radius: 16px;
+      border: 2px solid var(--gold-light);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #fff8f0;
+      font-family: "Tiro Devanagari Marathi", serif;
+      font-size: 1.08rem;
+      text-align: center;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      background: var(--plum-dark);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    @keyframes ambient-fall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+      }
+      12% {
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift, 55px), 104svh, 0) rotate(540deg);
+      }
+    }
+
+    @keyframes garland-sway {
+      from { transform: rotate(-1.4deg); }
+      to { transform: rotate(1.4deg); }
+    }
+
+    @keyframes rangoli-spin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes petal-blast {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+      15% { opacity: 1; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1) rotate(120deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) scale(0.75) rotate(480deg); }
+    }
+
+    @media (max-width: 780px) {
+      .reel-grid,
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .reel-card { aspect-ratio: 4 / 5; }
+      .card-tile { aspect-ratio: 3 / 4; }
+      .section { padding: 54px 16px; }
+      .pill-btn { padding: 5px 9px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- अखंड फुलांच्या पाकळ्या व सोनेरी कन्फेटी -->
+  <div class="ambient-confetti-layer" id="ambientConfetti" aria-hidden="true"></div>
+  <div class="petal-burst" id="petalBurst" aria-hidden="true"></div>
+
+  <!-- सिनेमॅटिक टॉप नेव्हिगेशन + सनई-चौघडा म्युझिक बटण -->
+  <nav class="cinema-topbar" aria-label="मुख्य विभाग">
+    <div class="brand-tag">माधुरी &#21328; मिलिंद · शुभविवाह</div>
+    <div class="top-actions">
+      <button class="pill-btn" id="musicBtn" type="button" aria-pressed="false">🎶 सनई-चौघडा</button>
+      <button class="pill-btn" id="toggleSlideshow" type="button">⏸ थांबवा</button>
+      <a class="pill-btn" href="#muhurtSection">मुहूर्त</a>
+    </div>
+  </nav>
+
+  <!-- सिनेमॅटिक हिरो विभाग -->
+  <header class="cinema-hero" id="top">
+    <div class="garland-bar" aria-hidden="true">
+      <img id="imgGarland" class="garland-img" alt="">
+    </div>
+
+    <img id="imgHeroRangoli" class="hero-rangoli" alt="" aria-hidden="true">
+
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" data-caption="पाकळ्यांच्या साक्षीने उमललेला हा प्रेमाचा सिनेमॅटिक क्षण...">
+        <img src="1.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव — लाल साडी व गुलाबाच्या पाकळ्या" class="media-check">
+      </div>
+      <div class="hero-slide" data-caption="सनई-चौघड्यांच्या स्वरात जुळणारा स्नेहबंध...">
+        <img src="2.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव — निळी साडी व स्नेहपूर्ण क्षण" class="media-check">
+      </div>
+      <div class="hero-slide" data-caption="दोन जीवांचे... एक सुंदर नाते! शुभविवाह सोहळा">
+        <img src="3.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव — मंगल सोहळा" class="media-check">
+      </div>
+      <div class="hero-slide" data-caption="दोन जीवांचे... एक सुंदर नाते! शुभविवाह सोहळा">
+        <img src="4.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
+      </div>
+    </div>
+
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <div class="hero-overlay-content">
+      <div class="ganesha-badge">
+        <img src="ganpati11.png" id="imgGanesha" alt="श्री गणेश">
+      </div>
+      <div class="shri-line">॥ श्री गणेशाय नमः ॥</div>
+      <h1 class="hero-couple-title">
+        माधुरी पवार <span class="heart">&#21328;</span> मिलिंद जाधव
+      </h1>
+      <p class="scene-caption" id="sceneCaption">
+        पाकळ्यांच्या साक्षीने उमललेला हा प्रेमाचा सिनेमॅटिक क्षण...
+      </p>
+
+      <div class="hero-controls">
+        <div class="slide-dots" role="tablist" aria-label="फोटो निवडा">
+          <button class="dot-btn active" data-slide="0" aria-label="फोटो १"></button>
+          <button class="dot-btn" data-slide="1" aria-label="फोटो २"></button>
+          <button class="dot-btn" data-slide="2" aria-label="फोटो ३"></button>
+          <button class="dot-btn" data-slide="3" aria-label="फोटो 4"></button>
+        </div>
+        <button class="burst-btn" id="confettiBurstBtn" type="button">🌸 पाकळ्या व कन्फेटी उधळा</button>
+        <a class="cta-primary" href="#muhurtSection">शुभमुहूर्त ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- कपल फोटोंची सिनेमॅटिक गॅलरी -->
+    <section class="section" id="gallerySection">
+      <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
+      <h2>आमचे खास सिनेमॅटिक क्षण</h2>
+      <p class="lead-copy">
+        फोटोवर क्लिक करून तो पूर्ण स्क्रीनवर पहा. आमच्या आयुष्यातील या सोनेरी क्षणांचे साक्षीदार होण्यासाठी आपले सहकुटुंब स्वागत आहे.
+      </p>
+
+      <div class="reel-grid">
+        <div class="reel-card" data-full="1.jpeg" data-cap="पाकळ्यांच्या साक्षीने... माधुरी व मिलिंद">
+          <img src="1.jpeg" alt="कपल फोटो १" class="media-check">
+          <div class="reel-label">पाकळ्यांच्या साक्षीने...</div>
+        </div>
+        <div class="reel-card" data-full="2.jpeg" data-cap="प्रेमाचा मंगल स्पर्श... माधुरी व मिलिंद">
+          <img src="2.jpeg" alt="कपल फोटो २" class="media-check">
+          <div class="reel-label">प्रेमाचा मंगल स्पर्श</div>
+        </div>
+        <div class="reel-card" data-full="3.jpeg" data-cap="आनंदाची पहिली चाहूल... माधुरी व मिलिंद">
+          <img src="3.jpeg" alt="कपल फोटो ३" class="media-check">
+          <div class="reel-label">आनंदाची पहिली चाहूल</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- निमंत्रण कार्ड्स संग्रह -->
+    
+
+    <!-- स्क्रॅच मुहूर्त विभाग -->
+    <section class="section scratch-section" id="muhurtSection">
+      <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
+      <h2>॥ विवाह मुहूर्त ॥</h2>
+      <p class="lead-copy">
+        शुभमुहूर्ताचा दिनांक आणि वेळ पाहण्यासाठी सोनेरी कार्ड बोटाने किंवा माउसने खरवडा.
+      </p>
+
+      <div class="scratch-wrap" id="scratchWrap">
+        <div class="scratch-reveal is-concealed" id="scratchRevealContent">
+          <span class="muhurt-tag">॥ गोरज शुभमुहूर्त ॥</span>
+          <span class="date" id="hiddenDate"></span>
+          <span class="time" id="hiddenTime"></span>
+        </div>
+        <canvas id="scratchCanvas" aria-label="मुहूर्त पाहण्यासाठी कार्ड खरवडा"></canvas>
+      </div>
+
+      <div class="scratch-actions">
+        <button class="btn-secondary" id="revealScratch" type="button">कार्ड उघडा</button>
+        <a class="btn-primary" href="#venueSection">विवाह स्थळ पाहा →</a>
+      </div>
+    </section>
+
+    <!-- विवाह स्थळ -->
+    <section class="section" id="venueSection">
+      <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
+      <h2>॥ विवाह स्थळ ॥</h2>
+      <div class="venue-card">
+        <p class="venue-address">
+          <strong>शेतकरी मंगलम</strong><br>
+          वाढे-पाटखळ रोड, वाढे, सातारा,<br>
+          महाराष्ट्र – ४१५०११
+        </p>
+        <a
+          class="btn-primary"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Shetkari+Mangalam,+Wadhe-Patkhal+Road,+Wadhe,+Satara,+Maharashtra+415011"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ⌖ गूगल नकाशावर स्थळ पहा
+        </a>
+      </div>
+    </section>
+
+  
+
+    <section class="section closing">
+      <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
+      <h2>आपल्या शुभ उपस्थितीने आमचा आनंद द्विगुणित होईल, हीच अपेक्षा!</h2>
+      <p>
+        आपली उपस्थिती, प्रेम आणि मंगलमय शुभाशीर्वाद हीच आमच्यासाठी अनमोल भेट.
+      </p>
+      <p><strong>॥ सदैव आपलेच ॥ — पवार व जाधव परिवार</strong></p>
+    </section>
+  </main>
+
+  <footer><strong>॥ शुभमंगल सावधान ॥
+  <p>माधुरी पवार &#21328; मिलिंद जाधव</p>
+  </strong>
+  </footer>
+
+  <!-- लाईटबॉक्स मोडल -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="मोठा फोटो">
+    <div class="lightbox-box">
+      <button class="close-lightbox" id="closeLightbox" type="button" aria-label="बंद करा">✕</button>
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    /* कॅनव्हासवरून झेंडू तोरण, रांगोळी आणि श्री गणेश */
+    function renderGraphic(width, height, drawFn) {
+      const c = document.createElement("canvas");
+      c.width = width;
+      c.height = height;
+      drawFn(c.getContext("2d"), width, height);
+      return c.toDataURL("image/png");
+    }
+
+    function drawMarigold(g, cx, cy, r, c1, c2, hi) {
+      for (let i = 0; i < 16; i++) {
+        const a = (Math.PI * 2 * i) / 16;
+        g.save();
+        g.translate(cx, cy);
+        g.rotate(a);
+        g.beginPath();
+        g.moveTo(0, -r * 0.2);
+        g.quadraticCurveTo(-r * 0.25, -r * 0.9, 0, -r);
+        g.quadraticCurveTo(r * 0.25, -r * 0.9, 0, -r * 0.2);
+        g.fillStyle = i % 2 === 0 ? c1 : c2;
+        g.fill();
+        g.restore();
+      }
+      g.beginPath();
+      g.arc(cx, cy, r * 0.45, 0, Math.PI * 2);
+      g.fillStyle = hi;
+      g.fill();
+    }
+
+    document.getElementById("imgGarland").src = renderGraphic(1400, 140, (g, w) => {
+      const arches = 4;
+      const aw = w / arches;
+      for (let a = 0; a < arches; a++) {
+        const x0 = a * aw;
+        const x1 = x0 + aw;
+        g.beginPath();
+        g.moveTo(x0, 10);
+        g.quadraticCurveTo((x0 + x1) / 2, 118, x1, 10);
+        g.strokeStyle = "#f6dc96";
+        g.lineWidth = 4;
+        g.stroke();
+
+        for (let i = 0; i <= 10; i++) {
+          const t = i / 10;
+          const fx = x0 + t * aw;
+          const fy = 10 + 4 * t * (1 - t) * 54;
+          drawMarigold(g, fx, fy, 17, "#fb8c00", "#fdd835", "#fff59d");
+        }
+      }
+    });
+
+    document.getElementById("imgHeroRangoli").src = renderGraphic(560, 560, (g, w, h) => {
+      g.translate(w / 2, h / 2);
+      const rings = [
+        { count: 20, rad: 215, size: 22, c1: "#f7a8be", c2: "#d9c5f2" },
+        { count: 14, rad: 155, size: 20, c1: "#ffb74d", c2: "#ffd54f" },
+        { count: 8,  rad: 90,  size: 18, c1: "#f7a8be", c2: "#ffd54f" }
+      ];
+      rings.forEach((rg) => {
+        for (let i = 0; i < rg.count; i++) {
+          const ang = (Math.PI * 2 * i) / rg.count;
+          drawMarigold(g, Math.cos(ang) * rg.rad, Math.sin(ang) * rg.rad, rg.size, rg.c1, rg.c2, "#fff8e1");
+        }
+      });
+    });
+
+    
+
+    const fallbackImg = renderGraphic(600, 800, (g, w, h) => {
+      const bg = g.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#fce7f0");
+      bg.addColorStop(0.5, "#efe5fa");
+      bg.addColorStop(1, "#fde8d7");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, w, h);
+      drawMarigold(g, w / 2, h / 2, 110, "#f7a8be", "#ffd54f", "#fff");
+    });
+
+    document.querySelectorAll(".media-check").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.src !== fallbackImg) img.src = fallbackImg;
+      });
+    });
+
+    /* सनई-चौघडा म्युझिक सिंथेसाइझर (Web Audio API) */
+    const musicBtn = document.getElementById("musicBtn");
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicPlaying = false;
+
+    const shehnaiNotes = [
+      293.66, 329.63, 392.00, 440.00,
+      493.88, 440.00, 392.00, 329.63,
+      293.66, 440.00, 587.33, 493.88,
+      440.00, 392.00, 329.63, 293.66
+    ];
+    let stepIndex = 0;
+
+    function playShehnaiStep() {
+      if (!audioCtx || !musicPlaying) return;
+      const now = audioCtx.currentTime;
+      const freq = shehnaiNotes[stepIndex % shehnaiNotes.length];
+
+      /* सनईचा अनुनाद स्वर */
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc1.type = "sawtooth";
+      osc2.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 1.5, now);
+
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(freq * 2.2, now);
+      filter.Q.setValueAtTime(2.6, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 0.46);
+      osc2.stop(now + 0.46);
+
+      /* चौघड्याचा पारंपरिक ठोका (प्रत्येक २ बीट्सनंतर) */
+      if (stepIndex % 2 === 0) {
+        const drumOsc = audioCtx.createOscillator();
+        const drumGain = audioCtx.createGain();
+        drumOsc.type = "sine";
+        const isDeep = stepIndex % 4 === 0;
+        drumOsc.frequency.setValueAtTime(isDeep ? 98 : 146.83, now);
+        drumOsc.frequency.exponentialRampToValueAtTime(isDeep ? 48 : 73.42, now + 0.22);
+
+        drumGain.gain.setValueAtTime(0.14, now);
+        drumGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+        drumOsc.connect(drumGain);
+        drumGain.connect(audioCtx.destination);
+        drumOsc.start(now);
+        drumOsc.stop(now + 0.25);
+      }
+
+      stepIndex++;
+    }
+
+    function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      musicPlaying = true;
+      musicBtn.classList.add("active-music");
+      musicBtn.setAttribute("aria-pressed", "true");
+      musicBtn.textContent = "🔊 सनई सुरू";
+
+      playShehnaiStep();
+      musicTimer = setInterval(playShehnaiStep, 460);
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      musicBtn.classList.remove("active-music");
+      musicBtn.setAttribute("aria-pressed", "false");
+      musicBtn.textContent = "🎶 सनई-चौघडा";
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (musicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    /* अखंड पडणारी फुलांची पाकळी व कन्फेटी */
+    const ambientLayer = document.getElementById("ambientConfetti");
+    const petalColors = [
+      ["#f7a8be", "#d46284"],
+      ["#d9c5f2", "#9e82c9"],
+      ["#ffd6ba", "#e3956b"],
+      ["#fbc4d8", "#c95b7d"]
+    ];
+
+    function buildAmbientConfetti() {
+      ambientLayer.replaceChildren();
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("span");
+        const isConfetti = i % 3 === 0;
+        piece.className = `ambient-piece ${isConfetti ? "ambient-confetti" : "ambient-petal"}`;
+        piece.style.setProperty("--x", `${(Math.random() * 100).toFixed(1)}%`);
+        piece.style.setProperty("--sz", `${(11 + Math.random() * 7).toFixed(1)}px`);
+        piece.style.setProperty("--drift", `${((Math.random() - 0.5) * 140).toFixed(0)}px`);
+        piece.style.setProperty("--fall-dur", `${(8 + Math.random() * 6).toFixed(1)}s`);
+        piece.style.setProperty("--delay", `${(Math.random() * 8).toFixed(1)}s`);
+
+        if (!isConfetti) {
+          const [c1, c2] = petalColors[i % petalColors.length];
+          piece.style.setProperty("--c1", c1);
+          piece.style.setProperty("--c2", c2);
+        }
+        ambientLayer.appendChild(piece);
+      }
+    }
+    buildAmbientConfetti();
+
+    /* पाकळी व कन्फेटी ब्लास्ट फंक्शन */
+    const petalBurst = document.getElementById("petalBurst");
+    const confettiBurstBtn = document.getElementById("confettiBurstBtn");
+
+    function blastPetalsAndConfetti() {
+      petalBurst.replaceChildren();
+      const total = 75;
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement("span");
+        const isConfetti = i % 2 === 1;
+        const [c1, c2] = petalColors[i % petalColors.length];
+        const ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+        const spread = Math.min(window.innerWidth * 0.45, 360) * (0.45 + Math.random() * 0.75);
+        const bx = Math.cos(ang) * spread * 0.55;
+        const by = Math.sin(ang) * spread * 0.5 - 30;
+        const ex = bx * 1.85 + (Math.random() - 0.5) * 110;
+        const ey = by + 220 + Math.random() * 150;
+
+        el.className = `burst-piece ${isConfetti ? "burst-confetti" : "burst-petal"}`;
+        el.style.setProperty("--c1", isConfetti ? "#fff1b8" : c1);
+        el.style.setProperty("--c2", isConfetti ? "#d49b38" : c2);
+        el.style.setProperty("--size", `${12 + Math.random() * 8}px`);
+        el.style.setProperty("--bx", `${bx.toFixed(1)}px`);
+        el.style.setProperty("--by", `${by.toFixed(1)}px`);
+        el.style.setProperty("--ex", `${ex.toFixed(1)}px`);
+        el.style.setProperty("--ey", `${ey.toFixed(1)}px`);
+        el.style.setProperty("--dur", `${(1.8 + Math.random() * 0.7).toFixed(2)}s`);
+        petalBurst.appendChild(el);
+      }
+      setTimeout(() => petalBurst.replaceChildren(), 2700);
+    }
+
+    confettiBurstBtn.addEventListener("click", blastPetalsAndConfetti);
+
+    /* हिरो स्लाइडशो कंट्रोल */
+    const slides = Array.from(document.querySelectorAll(".hero-slide"));
+    const dots = Array.from(document.querySelectorAll(".dot-btn"));
+    const captionEl = document.getElementById("sceneCaption");
+    const toggleBtn = document.getElementById("toggleSlideshow");
+    let currentSlide = 0;
+    let playing = true;
+
+    function goToSlide(idx) {
+      currentSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+      captionEl.textContent = slides[currentSlide].dataset.caption || "";
+    }
+
+    dots.forEach((dot, idx) => dot.addEventListener("click", () => goToSlide(idx)));
+    setInterval(() => { if (playing) goToSlide(currentSlide + 1); }, 4500);
+    toggleBtn.addEventListener("click", () => {
+      playing = !playing;
+      toggleBtn.textContent = playing ? "⏸ थांबवा" : "▶ सुरू करा";
+    });
+
+    /* लाईटबॉक्स */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    document.querySelectorAll("[data-full]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.dataset.full;
+        lightboxCaption.textContent = el.dataset.cap || "";
+        lightbox.classList.add("open");
+      });
+    });
+
+    closeLightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    /* स्क्रॅच मुहूर्त कार्ड */
+    const canvas = document.getElementById("scratchCanvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const scratchWrap = document.getElementById("scratchWrap");
+    const scratchRevealContent = document.getElementById("scratchRevealContent");
+    const hiddenDateEl = document.getElementById("hiddenDate");
+    const hiddenTimeEl = document.getElementById("hiddenTime");
+    const fallbackBtn = document.getElementById("revealScratch");
+
+    let scratching = false;
+    let revealedOnce = false;
+    let completed = false;
+    let lastCheck = 0;
+
+    function injectMuhurt() {
+      if (revealedOnce) return;
+      revealedOnce = true;
+      hiddenDateEl.textContent = "रविवार, २७ डिसेंबर २०२६";
+      hiddenTimeEl.textContent = "दुपारी ०३:१६ वाजता";
+      scratchRevealContent.classList.remove("is-concealed");
+    }
+
+    function paintScratch() {
+      const rect = scratchWrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      canvas.style.width = rect.width + "px";
+      canvas.style.height = rect.height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, "#f7e1eb");
+      grad.addColorStop(0.5, "#ebd8f7");
+      grad.addColorStop(1, "#f3d696");
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      ctx.fillStyle = "#5b203a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "700 20px Hind, sans-serif";
+      ctx.fillText("येथे बोटाने किंवा माउसने खरवडा", rect.width / 2, rect.height / 2 - 10);
+
+      ctx.fillStyle = "#734e5c";
+      ctx.font = "500 15px Hind, sans-serif";
+      ctx.fillText("शुभमुहूर्ताची तारीख व वेळ पाहण्यासाठी", rect.width / 2, rect.height / 2 + 18);
+
+      ctx.globalCompositeOperation = "destination-out";
+    }
+
+    function finishScratch() {
+      if (completed) return;
+      injectMuhurt();
+      completed = true;
+      canvas.classList.add("scratched");
+      scratchWrap.classList.add("card-opened");
+      blastPetalsAndConfetti();
+      fallbackBtn.textContent = "शुभमुहूर्त उघडला";
+      fallbackBtn.disabled = true;
+    }
+
+    function eraseAt(e) {
+      injectMuhurt();
+      const rect = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.arc(e.clientX - rect.left, e.clientY - rect.top, 24, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function clearedRatio() {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let total = 0, cleared = 0;
+      for (let y = 0; y < canvas.height; y += 24) {
+        for (let x = 0; x < canvas.width; x += 24) {
+          total++;
+          if (data[(y * canvas.width + x) * 4 + 3] < 80) cleared++;
+        }
+      }
+      return total ? cleared / total : 0;
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (completed) return;
+      scratching = true;
+      canvas.setPointerCapture(e.pointerId);
+      eraseAt(e);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!scratching || completed) return;
+      eraseAt(e);
+      const now = Date.now();
+      if (now - lastCheck > 200) {
+        lastCheck = now;
+        if (clearedRatio() > 0.42) finishScratch();
+      }
+    });
+
+    canvas.addEventListener("pointerup", () => {
+      scratching = false;
+      if (!completed && clearedRatio() > 0.42) finishScratch();
+    });
+
+    fallbackBtn.addEventListener("click", finishScratch);
+    window.addEventListener("resize", () => {
+      if (!completed) paintScratch();
+    });
+    paintScratch();
+
+    /* WhatsApp शेअर */
+    const nameInput = document.getElementById("senderName");
+    const previewEl = document.getElementById("senderPreview");
+    const waBtn = document.getElementById("whatsappButton");
+
+    nameInput.addEventListener("input", () => {
+      const val = nameInput.value.trim();
+      previewEl.textContent = val
+        ? `॥ सदैव आपलेच ॥ — ${val} यांच्या वतीने`
+        : "॥ सदैव आपलेच ॥ पवार व जाधव परिवार";
+    });
+
+    waBtn.addEventListener("click", () => {
+      const val = nameInput.value.trim();
+      if (!val) {
+        nameInput.focus();
+        return;
+      }
+      const text = [
+        "॥ श्री गणेशाय नमः ॥",
+        "माधुरी पवार ♥ मिलिंद जाधव यांचा शुभविवाह सोहळा!",
+        "दोन जीवांचे... एक सुंदर नाते!",
+        "मुहूर्त: रविवार, २७ डिसेंबर २०२६ · दुपारी ०३:१६ वाजता",
+        "स्थळ: शेतकरी मंगलम, वाढे-पाटखळ रोड, वाढे, सातारा, महाराष्ट्र – ४१५०११",
+        "आपल्या शुभ उपस्थितीने आमचा आनंद द्विगुणित होईल, हीच अपेक्षा!",
+        `॥ सदैव आपलेच ॥ — ${val}`
+      ].join("\n");
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
+
