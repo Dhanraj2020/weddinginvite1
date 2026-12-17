@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="mr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
+    rel="stylesheet">
 
   <style>
     :root {
@@ -24,8 +27,13 @@
       --muted: #734e5c;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -39,7 +47,11 @@
       overflow-x: hidden;
     }
 
-    button, a, input { font: inherit; }
+    button,
+    a,
+    input {
+      font: inherit;
+    }
 
     /* अखंड पडणारी फुलांची पाकळी व कन्फेटी लेयर */
     .ambient-confetti-layer {
@@ -209,12 +221,10 @@
       pointer-events: none;
       background:
         radial-gradient(circle at 50% 28%, rgba(246, 220, 150, 0.16), transparent 52%),
-        linear-gradient(
-          to bottom,
+        linear-gradient(to bottom,
           rgba(28, 7, 16, 0.52) 0%,
           rgba(44, 11, 25, 0.22) 45%,
-          rgba(25, 6, 14, 0.9) 100%
-        );
+          rgba(25, 6, 14, 0.9) 100%);
     }
 
     .film-grain {
@@ -300,6 +310,7 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+      flex-direction: column;
     }
 
     .slide-dots {
@@ -324,7 +335,8 @@
       transform: scale(1.3);
     }
 
-    .cta-primary, .burst-btn {
+    .cta-primary,
+    .burst-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -338,13 +350,15 @@
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 8px;
     }
 
     .burst-btn {
       background: linear-gradient(135deg, #d49b38, #9c6416);
     }
 
-    .cta-primary:hover, .burst-btn:hover {
+    .cta-primary:hover,
+    .burst-btn:hover {
       transform: translateY(-2px);
     }
 
@@ -680,8 +694,15 @@
       background: linear-gradient(160deg, #5b203a 0%, #340e1f 100%);
     }
 
-    .closing h2 { color: var(--gold-light); }
-    .closing p { max-width: 640px; margin: 14px auto; line-height: 1.9; }
+    .closing h2 {
+      color: var(--gold-light);
+    }
+
+    .closing p {
+      max-width: 640px;
+      margin: 14px auto;
+      line-height: 1.9;
+    }
 
     footer {
       padding: 16px;
@@ -704,7 +725,9 @@
       backdrop-filter: blur(8px);
     }
 
-    .lightbox.open { display: flex; }
+    .lightbox.open {
+      display: flex;
+    }
 
     .lightbox-box {
       position: relative;
@@ -750,12 +773,15 @@
         opacity: 0;
         transform: translate3d(0, -10px, 0) rotate(0deg);
       }
+
       12% {
         opacity: 0.9;
       }
+
       88% {
         opacity: 0.85;
       }
+
       100% {
         opacity: 0;
         transform: translate3d(var(--drift, 55px), 104svh, 0) rotate(540deg);
@@ -763,22 +789,44 @@
     }
 
     @keyframes garland-sway {
-      from { transform: rotate(-1.4deg); }
-      to { transform: rotate(1.4deg); }
+      from {
+        transform: rotate(-1.4deg);
+      }
+
+      to {
+        transform: rotate(1.4deg);
+      }
     }
 
     @keyframes rangoli-spin {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
     }
 
     @keyframes petal-blast {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
-      15% { opacity: 1; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1) rotate(120deg); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) scale(0.75) rotate(480deg); }
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+      }
+
+      15% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1) rotate(120deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) scale(0.75) rotate(480deg);
+      }
     }
 
     @media (max-width: 780px) {
+
       .reel-grid,
       .cards-grid {
         grid-template-columns: 1fr;
@@ -786,10 +834,23 @@
         margin-left: auto;
         margin-right: auto;
       }
-      .reel-card { aspect-ratio: 4 / 5; }
-      .card-tile { aspect-ratio: 3 / 4; }
-      .section { padding: 54px 16px; }
-      .pill-btn { padding: 5px 9px; font-size: 0.78rem; }
+
+      .reel-card {
+        aspect-ratio: 4 / 5;
+      }
+
+      .card-tile {
+        aspect-ratio: 3 / 4;
+      }
+
+      .section {
+        padding: 54px 16px;
+      }
+
+      .pill-btn {
+        padding: 5px 9px;
+        font-size: 0.78rem;
+      }
     }
   </style>
 </head>
@@ -848,14 +909,16 @@
       </p>
 
       <div class="hero-controls">
+        <div>
+          <button class="burst-btn" id="confettiBurstBtn" type="button">🌸 पाकळ्या व कन्फेटी उधळा</button>
+          <a class="cta-primary" href="#muhurtSection">शुभमुहूर्त ↓</a>
+        </div>
         <div class="slide-dots" role="tablist" aria-label="फोटो निवडा">
           <button class="dot-btn active" data-slide="0" aria-label="फोटो १"></button>
           <button class="dot-btn" data-slide="1" aria-label="फोटो २"></button>
           <button class="dot-btn" data-slide="2" aria-label="फोटो ३"></button>
           <button class="dot-btn" data-slide="3" aria-label="फोटो 4"></button>
         </div>
-        <button class="burst-btn" id="confettiBurstBtn" type="button">🌸 पाकळ्या व कन्फेटी उधळा</button>
-        <a class="cta-primary" href="#muhurtSection">शुभमुहूर्त ↓</a>
       </div>
     </div>
   </header>
@@ -866,7 +929,8 @@
       <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
       <h2>आमचे खास सिनेमॅटिक क्षण</h2>
       <p class="lead-copy">
-        फोटोवर क्लिक करून तो पूर्ण स्क्रीनवर पहा. आमच्या आयुष्यातील या सोनेरी क्षणांचे साक्षीदार होण्यासाठी आपले सहकुटुंब स्वागत आहे.
+        फोटोवर क्लिक करून तो पूर्ण स्क्रीनवर पहा. आमच्या आयुष्यातील या सोनेरी क्षणांचे साक्षीदार होण्यासाठी आपले
+        सहकुटुंब स्वागत आहे.
       </p>
 
       <div class="reel-grid">
@@ -886,7 +950,7 @@
     </section>
 
     <!-- निमंत्रण कार्ड्स संग्रह -->
-    
+
 
     <!-- स्क्रॅच मुहूर्त विभाग -->
     <section class="section scratch-section" id="muhurtSection">
@@ -917,22 +981,19 @@
       <h2>॥ विवाह स्थळ ॥</h2>
       <div class="venue-card">
         <p class="venue-address">
-          <strong>शेतकरी मंगलम</strong><br>
+          <strong>शेतकरी मंगल</strong><br>
           वाढे-पाटखळ रोड, वाढे, सातारा,<br>
           महाराष्ट्र – ४१५०११
         </p>
-        <a
-          class="btn-primary"
+        <a class="btn-primary"
           href="https://www.google.com/maps/search/?api=1&amp;query=Shetkari+Mangalam,+Wadhe-Patkhal+Road,+Wadhe,+Satara,+Maharashtra+415011"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+          target="_blank" rel="noopener noreferrer">
           ⌖ गूगल नकाशावर स्थळ पहा
         </a>
       </div>
     </section>
 
-  
+
 
     <section class="section closing">
       <div class="ornament" aria-hidden="true">✧ ❋ ✧</div>
@@ -945,8 +1006,8 @@
   </main>
 
   <footer><strong>॥ शुभमंगल सावधान ॥
-  <p>माधुरी पवार &#21328; मिलिंद जाधव</p>
-  </strong>
+      <p>माधुरी पवार &#21328; मिलिंद जाधव</p>
+    </strong>
   </footer>
 
   <!-- लाईटबॉक्स मोडल -->
@@ -1019,7 +1080,7 @@
       const rings = [
         { count: 20, rad: 215, size: 22, c1: "#f7a8be", c2: "#d9c5f2" },
         { count: 14, rad: 155, size: 20, c1: "#ffb74d", c2: "#ffd54f" },
-        { count: 8,  rad: 90,  size: 18, c1: "#f7a8be", c2: "#ffd54f" }
+        { count: 8, rad: 90, size: 18, c1: "#f7a8be", c2: "#ffd54f" }
       ];
       rings.forEach((rg) => {
         for (let i = 0; i < rg.count; i++) {
@@ -1029,7 +1090,7 @@
       });
     });
 
-    
+
 
     const fallbackImg = renderGraphic(600, 800, (g, w, h) => {
       const bg = g.createLinearGradient(0, 0, w, h);
@@ -1339,5 +1400,5 @@
     });
   </script>
 </body>
-</html>
 
+</html>

@@ -1,0 +1,1571 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b203a">
+
+  <title>माधुरी पवार ♥ मिलिंद जाधव — शुभविवाह सोहळा</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fff9f3;
+      --blush: #fce7f0;
+      --lilac: #efe5fa;
+      --peach: #fde8d7;
+      --plum: #5b203a;
+      --plum-dark: #2c0b19;
+      --gold: #d49b38;
+      --gold-light: #f6dc96;
+      --ink: #381b26;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, var(--blush), transparent 42%),
+        radial-gradient(circle at 88% 16%, var(--lilac), transparent 44%),
+        radial-gradient(circle at 50% 90%, var(--peach), transparent 46%),
+        var(--cream);
+      /* font-family: "Hind", sans-serif; */
+      overflow-x: hidden;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    .reel-card:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* Ambient petals */
+
+    .ambient-confetti-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-piece {
+      position: absolute;
+      top: -28px;
+      left: var(--x);
+      opacity: 0;
+      animation: ambient-fall var(--fall-dur) linear var(--delay) infinite;
+    }
+
+    .ambient-petal {
+      width: var(--sz);
+      height: calc(var(--sz) * 1.45);
+      border-radius: 85% 12% 85% 12%;
+      background: linear-gradient(145deg, var(--c1), var(--c2));
+    }
+
+    .ambient-confetti {
+      width: calc(var(--sz) * .75);
+      height: calc(var(--sz) * 1.25);
+      border-radius: 2px;
+      background: linear-gradient(135deg, #fff1b8, var(--gold));
+    }
+
+    /* Navigation */
+
+    .cinema-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      color: #fff8f0;
+      background: rgba(44, 11, 25, .9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(246, 220, 150, .28);
+    }
+
+    .brand-tag {
+      color: var(--gold-light);
+      font-family: "Tiro Devanagari Marathi", serif;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      padding: 5px 11px;
+      border: 1px solid rgba(246, 220, 150, .55);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      color: white;
+      font-size: .82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .pill-btn.active-music {
+      background: linear-gradient(135deg, #d49b38, #9e6718);
+    }
+
+    /* Hero */
+
+    .cinema-hero {
+      position: relative;
+      min-height: 92svh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      color: white;
+      background: var(--plum-dark);
+    }
+
+    .garland-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      height: 112px;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent);
+      mask-image: linear-gradient(to bottom, #000 74%, transparent);
+    }
+
+    .garland-img {
+      width: 100%;
+      min-width: 960px;
+      height: 112px;
+      object-fit: cover;
+      animation: garland-sway 4.2s ease-in-out infinite alternate;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.02);
+      transition: transform 7s ease-out;
+    }
+
+    .hero-slide.active img {
+      transform: scale(1.1);
+    }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(246,220,150,.16), transparent 52%),
+        linear-gradient(to bottom, rgba(28,7,16,.52), rgba(44,11,25,.22) 45%, rgba(25,6,14,.9));
+      pointer-events: none;
+    }
+
+    .film-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      opacity: .08;
+      pointer-events: none;
+      background-image: radial-gradient(#fff .65px, transparent .65px);
+      background-size: 3px 3px;
+    }
+
+    .hero-rangoli {
+      position: absolute;
+      width: min(560px, 120vw);
+      height: min(560px, 120vw);
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      opacity: .22;
+      border-radius: 50%;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 75%);
+      mask-image: radial-gradient(circle, #000 45%, transparent 75%);
+      animation: rangoli-spin 60s linear infinite;
+    }
+
+    .hero-overlay-content {
+      position: relative;
+      z-index: 5;
+      width: min(760px, 100%);
+      padding: 48px 20px 36px;
+      text-align: center;
+    }
+
+    .ganesha-badge {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 8px;
+    }
+
+    .ganesha-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shri-line {
+      color: var(--gold-light);
+      font: 1.05rem "Tiro Devanagari Marathi", serif;
+    }
+
+    .hero-couple-title {
+      margin: 6px 0;
+      font: clamp(2.1rem, 8vw, 3.8rem)/1.2 "Tiro Devanagari Marathi", serif;
+      color: #fffdf9;
+      text-shadow: 0 6px 24px rgba(0,0,0,.65);
+    }
+
+    .heart {
+      color: #ff9ebb;
+      margin: 0 8px;
+    }
+
+    .scene-caption {
+      max-width: 540px;
+      min-height: 1.6em;
+      margin: 8px auto 16px;
+      color: #fcebf3;
+      font-size: 1.05rem;
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.38);
+      cursor: pointer;
+    }
+
+    .dot-btn.active {
+      background: var(--gold-light);
+      transform: scale(1.3);
+    }
+
+    .cta-primary,
+    .burst-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 5px;
+      padding: 10px 20px;
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #8b3658, var(--plum));
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .burst-btn {
+      background: linear-gradient(135deg, #d49b38, #9c6416);
+    }
+
+    /* Sections */
+
+    .section {
+      position: relative;
+      padding: 68px 18px;
+      text-align: center;
+    }
+
+    .ornament {
+      color: #b37a2e;
+      font-size: 1.55rem;
+      letter-spacing: .35em;
+    }
+
+    .section h2 {
+      margin: 12px 0;
+      color: var(--plum);
+      font: clamp(1.8rem, 6vw, 2.55rem) "Tiro Devanagari Marathi", serif;
+    }
+
+    .lead-copy {
+      max-width: 680px;
+      margin: 12px auto 0;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    /* Gallery */
+
+    .reel-grid {
+      max-width: 980px;
+      margin: 30px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .reel-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border: 2px solid rgba(212,155,56,.55);
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 14px 32px rgba(91,32,58,.12);
+      cursor: pointer;
+    }
+
+    .reel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .reel-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 14px 12px;
+      color: white;
+      background: linear-gradient(to top, rgba(38,9,21,.86), transparent);
+      font: 1.05rem "Tiro Devanagari Marathi", serif;
+    }
+
+    /* Ceremony */
+
+    .ceremony-grid {
+      max-width: 760px;
+      margin: 30px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .ceremony-card {
+      padding: 28px 20px;
+      border: 1.5px solid rgba(212,155,56,.65);
+      border-radius: 22px;
+      background: radial-gradient(circle at top right, var(--blush), transparent 58%), #fffdf9;
+      box-shadow: 0 14px 32px rgba(91,32,58,.1);
+    }
+
+    .ceremony-icon-img {
+      max-height: 110px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .ceremony-time {
+      margin: 10px 0 0;
+      color: #8c5920;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    /* Scratch card */
+
+    .scratch-section {
+      overflow: hidden;
+    }
+
+    .scratch-wrap {
+      position: relative;
+      width: min(500px, calc(100% - 20px));
+      height: clamp(190px, 48vw, 225px);
+      margin: 22px auto 0;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 16px 40px rgba(91,32,58,.12);
+      touch-action: none;
+      user-select: none;
+      transition: transform .35s ease;
+    }
+
+    .scratch-wrap.card-opened {
+      transform: scale(1.02);
+    }
+
+    .scratch-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top right, var(--blush), transparent 52%),
+        radial-gradient(circle at bottom left, var(--lilac), transparent 52%),
+        #fffdf9;
+    }
+
+    .scratch-reveal.is-concealed .date,
+    .scratch-reveal.is-concealed .time,
+    .scratch-reveal.is-concealed .muhurt-tag {
+      visibility: hidden;
+    }
+
+    .muhurt-tag {
+      color: #a36c24;
+      font-weight: 700;
+    }
+
+    .scratch-reveal .date {
+      color: var(--plum);
+      font: clamp(1.35rem, 6vw, 2.5rem) "Tiro Devanagari Marathi", serif;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .scratch-reveal .time {
+      color: #8c5920;
+      font-size: clamp(1rem, 4.5vw, 1.2rem);
+      font-weight: 700;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity .6s ease;
+    }
+
+    #scratchCanvas.scratched {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-secondary,
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      border: 1px solid #c59642;
+      color: var(--plum);
+      background: #fffdf9;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--plum);
+      color: white;
+      background: linear-gradient(135deg, #742b48, var(--plum));
+    }
+
+    /* Celebration */
+
+    .petal-burst {
+      position: fixed;
+      z-index: 35;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .burst-piece {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      opacity: 0;
+      transform: translate(-50%,-50%) scale(.25);
+      animation: petal-blast var(--dur) cubic-bezier(.16,.88,.28,1) forwards;
+    }
+
+    .burst-petal {
+      width: var(--size);
+      height: calc(var(--size) * 1.48);
+      border-radius: 85% 12% 85% 12%;
+      background: linear-gradient(145deg,var(--c1),var(--c2));
+    }
+
+    .burst-confetti {
+      width: calc(var(--size) * .72);
+      height: calc(var(--size) * 1.25);
+      background: linear-gradient(135deg,var(--c1),var(--c2));
+    }
+
+    /* Venue */
+
+    .venue-card {
+      max-width: 650px;
+      margin: 24px auto 0;
+      padding: 30px 20px;
+      border: 1.5px solid rgba(212,155,56,.6);
+      border-radius: 24px;
+      background: #fffdf9;
+      box-shadow: 0 14px 36px rgba(91,32,58,.08);
+    }
+
+    .venue-address {
+      margin-bottom: 18px;
+      color: var(--plum);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Closing */
+
+    .closing {
+      color: #fff8f2;
+      background: linear-gradient(160deg,#5b203a,#340e1f);
+    }
+
+    .closing h2 {
+      color: var(--gold-light);
+    }
+
+    .closing p {
+      max-width: 640px;
+      margin: 14px auto;
+      line-height: 1.9;
+    }
+
+    footer {
+      padding: 16px;
+      color: #f4dce6;
+      background: #240814;
+      text-align: center;
+    }
+
+    /* Lightbox */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(18,4,10,.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: min(92vw,560px);
+      max-height: 88svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 76svh;
+      border: 2px solid var(--gold-light);
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: white;
+      font: 1.08rem "Tiro Devanagari Marathi", serif;
+      text-align: center;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 50%;
+      background: var(--plum-dark);
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Animations */
+
+    @keyframes ambient-fall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0,-10px,0) rotate(0);
+      }
+      12%,88% {
+        opacity: .85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift),104svh,0) rotate(540deg);
+      }
+    }
+
+    @keyframes garland-sway {
+      from { transform: rotate(-1.4deg); }
+      to { transform: rotate(1.4deg); }
+    }
+
+    @keyframes rangoli-spin {
+      from { transform: translate(-50%,-50%) rotate(0); }
+      to { transform: translate(-50%,-50%) rotate(360deg); }
+    }
+
+    @keyframes petal-blast {
+      0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.25);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1.1) rotate(120deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--ex)),calc(-50% + var(--ey))) scale(.75) rotate(480deg);
+      }
+    }
+
+    /* Responsive */
+
+    @media (max-width:780px) {
+      .reel-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+      }
+
+      .ceremony-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+      }
+
+      .reel-card {
+        aspect-ratio: 4 / 5;
+      }
+
+      .section {
+        padding: 54px 16px;
+      }
+
+      .pill-btn {
+        padding: 5px 8px;
+        font-size: .75rem;
+      }
+
+      .venue-address {
+        font-size: 1.5rem;
+      }
+
+      .cinema-hero {
+        min-height: 88svh;
+      }
+    }
+
+    @media (max-width:380px) {
+      .brand-tag {
+        font-size: .85rem;
+      }
+
+      .pill-btn {
+        padding: 5px 6px;
+        font-size: .7rem;
+      }
+
+      .scratch-wrap {
+        height: 190px;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ambient-confetti-layer" id="ambientConfetti" aria-hidden="true"></div>
+  <div class="petal-burst" id="petalBurst" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+
+  <nav class="cinema-topbar" aria-label="मुख्य विभाग">
+
+    <div class="brand-tag">माधुरी ♥ मिलिंद · शुभविवाह</div>
+
+    <div class="top-actions">
+
+      <button class="pill-btn" id="musicBtn" type="button" aria-pressed="false">
+        🎶 सनई-चौघडा
+      </button>
+
+      <button class="pill-btn" id="toggleSlideshow" type="button">
+        ⏸ थांबवा
+      </button>
+
+      <a class="pill-btn" href="#muhurtSection">मुहूर्त</a>
+
+    </div>
+  </nav>
+
+  <!-- Hero -->
+
+  <header class="cinema-hero" id="top">
+
+    <div class="garland-bar" aria-hidden="true">
+      <img id="imgGarland" class="garland-img" alt="">
+    </div>
+
+    <img id="imgHeroRangoli" class="hero-rangoli" alt="" aria-hidden="true">
+
+    <div class="hero-slides" id="heroSlides">
+
+      <div class="hero-slide active" data-caption="पाकळ्यांच्या साक्षीने उमललेला हा प्रेमाचा सिनेमॅटिक क्षण...">
+        <img src="1.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
+      </div>
+
+      <div class="hero-slide" data-caption="सनई-चौघड्यांच्या स्वरात जुळणारा स्नेहबंध...">
+        <img src="2.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
+      </div>
+
+      <div class="hero-slide" data-caption="दोन जीवांचे... एक सुंदर नाते! शुभविवाह सोहळा">
+        <img src="3.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
+      </div>
+
+      <div class="hero-slide" data-caption="आनंदाच्या नव्या प्रवासाची सुंदर सुरुवात...">
+        <img src="4.jpeg" alt="माधुरी पवार आणि मिलिंद जाधव" class="media-check">
+      </div>
+
+    </div>
+
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <div class="hero-overlay-content">
+
+      <div class="ganesha-badge">
+        <img src="ganpati11.png" alt="श्री गणेश">
+      </div>
+
+      <div class="shri-line">॥ श्री गणेशाय नमः ॥</div>
+
+      <h1 class="hero-couple-title">
+        माधुरी <span class="heart">♥</span> मिलिंद
+      </h1>
+
+      <p class="scene-caption" id="sceneCaption">
+        पाकळ्यांच्या साक्षीने उमललेला हा प्रेमाचा सिनेमॅटिक क्षण...
+      </p>
+
+      <div class="hero-controls">
+
+        <div>
+          <button class="burst-btn" id="confettiBurstBtn" type="button">
+            🌸 फुलांच्या पाकळ्या आणि अक्षतांची मंगलमय बरसात करा! 🌸
+          </button>
+
+          <a class="cta-primary" href="#muhurtSection">
+            शुभमुहूर्त ↓
+          </a>
+        </div>
+
+        <div class="slide-dots" role="group" aria-label="फोटो निवडा">
+          <button class="dot-btn active" data-slide="0" aria-label="फोटो १"></button>
+          <button class="dot-btn" data-slide="1" aria-label="फोटो २"></button>
+          <button class="dot-btn" data-slide="2" aria-label="फोटो ३"></button>
+          <button class="dot-btn" data-slide="3" aria-label="फोटो ४"></button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Gallery -->
+
+    <section class="section" id="gallerySection">
+
+      <div class="ornament">✧ ❋ ✧</div>
+
+      <h2>आमचे खास सिनेमॅटिक क्षण</h2>
+
+      <p class="lead-copy">
+        फोटोवर क्लिक करून तो पूर्ण स्क्रीनवर पहा.
+        आमच्या आयुष्यातील या सोनेरी क्षणांचे साक्षीदार होण्यासाठी
+        आपले सहकुटुंब स्वागत आहे.
+      </p>
+
+      <div class="reel-grid">
+
+        <div class="reel-card" data-full="1.jpeg" data-cap="पाकळ्यांच्या साक्षीने... माधुरी व मिलिंद" role="button" tabindex="0">
+          <img src="1.jpeg" alt="कपल फोटो १" class="media-check">
+          <div class="reel-label">पाकळ्यांच्या साक्षीने...</div>
+        </div>
+
+        <div class="reel-card" data-full="5.jpeg" data-cap="प्रेमाचा मंगल स्पर्श... माधुरी व मिलिंद" role="button" tabindex="0">
+          <img src="5.jpeg" alt="कपल फोटो २" class="media-check">
+          <div class="reel-label">प्रेमाचा मंगल स्पर्श</div>
+        </div>
+
+        <div class="reel-card" data-full="3.jpeg" data-cap="आनंदाची पहिली चाहूल... माधुरी व मिलिंद" role="button" tabindex="0">
+          <img src="3.jpeg" alt="कपल फोटो ३" class="media-check">
+          <div class="reel-label">आनंदाची पहिली चाहूल</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Ceremony -->
+
+    <section class="section" id="ceremonySection">
+
+      <div class="ornament">✧ ❋ ✧</div>
+
+      <h2>॥ शुभमंगल कार्यक्रम ॥</h2>
+
+      <p class="lead-copy">
+        विवाह सोहळ्यापूर्वी आयोजित मंगलमय कार्यक्रम.
+      </p>
+
+      <div class="ceremony-grid">
+
+        <article class="ceremony-card">
+          <img src="sakharpuda.png" class="ceremony-icon-img" alt="साखरपुडा">
+          <p class="ceremony-time">
+            सकाळी ०९:०० ते १०:३० वाजेपर्यंत
+          </p>
+        </article>
+
+        <article class="ceremony-card">
+          <img src="haldi.png" class="ceremony-icon-img" alt="हळदी समारंभ">
+          <p class="ceremony-time">
+            सकाळी ११:०० वाजता
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Scratch Muhurt -->
+
+    <section class="section scratch-section" id="muhurtSection">
+
+      <div class="ornament">✧ ❋ ✧</div>
+
+      <h2>॥ विवाह मुहूर्त ॥</h2>
+
+      <p class="lead-copy">
+        शुभविवाहाचा मंगलमुहूर्त पाहण्यासाठी
+        सोनेरी कार्ड स्क्रॅच करा...
+      </p>
+
+      <div class="scratch-wrap" id="scratchWrap">
+
+        <div class="scratch-reveal is-concealed" id="scratchRevealContent">
+
+          <span class="muhurt-tag">॥ शुभविवाह मुहूर्त ॥</span>
+
+          <span class="date" id="hiddenDate"></span>
+
+          <span class="time" id="hiddenTime"></span>
+
+        </div>
+
+        <canvas id="scratchCanvas" aria-label="शुभविवाहाचा मंगलमुहूर्त पाहण्यासाठी येथे स्क्रॅच करा"></canvas>
+
+      </div>
+
+      <div class="scratch-actions">
+
+        <button class="btn-secondary" id="revealScratch" type="button">
+          कार्ड उघडा
+        </button>
+
+        <a class="btn-primary" href="#venueSection">
+          विवाह स्थळ पाहा →
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Venue -->
+
+    <section class="section" id="venueSection">
+
+      <div class="ornament">✧ ❋ ✧</div>
+
+      <h2>॥ विवाह स्थळ ॥</h2>
+
+      <div class="venue-card">
+
+        <p class="venue-address">
+          <strong>शेतकरी मंगल कार्यालय</strong><br>
+          वाढे-पाटखळ रोड, वाढे, सातारा,<br>
+          महाराष्ट्र – ४१५०११
+        </p>
+
+        <a class="btn-primary"
+          href="https://www.google.com/maps/search/?api=1&query=Shetkari+Mangalam,+Wadhe-Patkhal+Road,+Wadhe,+Satara,+Maharashtra+415011"
+          target="_blank" rel="noopener noreferrer">
+          ⌖ गूगल नकाशावर स्थळ पहा
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Closing -->
+
+    <section class="section closing">
+
+      <div class="ornament">✧ ❋ ✧</div>
+
+      <h2>
+        आपल्या शुभ उपस्थितीने आमचा आनंद द्विगुणित होईल,
+        हीच अपेक्षा!
+      </h2>
+
+      <p>
+        आपली उपस्थिती, प्रेम आणि मंगलमय शुभाशीर्वाद
+        हीच आमच्यासाठी अनमोल भेट.
+      </p>
+
+      <p>
+        <strong>॥ सदैव आपलेच ॥ — पवार व जाधव परिवार</strong>
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>॥ शुभमंगल सावधान ॥</strong>
+    <p>माधुरी पवार ♥ मिलिंद जाधव</p>
+  </footer>
+
+  <!-- Lightbox -->
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="मोठा फोटो">
+
+    <div class="lightbox-box">
+
+      <button class="close-lightbox" id="closeLightbox" type="button" aria-label="बंद करा">
+        ✕
+      </button>
+
+      <img id="lightboxImg" src="" alt="">
+
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+
+    </div>
+  </div>
+
+  <!-- Music -->
+
+  <audio id="weddingAudio" src="aali-lagin-sarai.mp3" loop autoplay preload="auto"></audio>
+
+  <script>
+    "use strict";
+
+    /* =========================
+       MUHURT DETAILS
+    ========================= */
+
+    const MUHURT_DATE = "रविवार, २७ डिसेंबर २०२६";
+    const MUHURT_TIME = "दुपारी ०३:१६ वाजता";
+
+    document.getElementById("hiddenDate").textContent = MUHURT_DATE;
+    document.getElementById("hiddenTime").textContent = MUHURT_TIME;
+
+    /* =========================
+       GRAPHICS
+    ========================= */
+
+    function renderGraphic(width, height, drawFn) {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      drawFn(canvas.getContext("2d"), width, height);
+      return canvas.toDataURL("image/png");
+    }
+
+    function drawMarigold(ctx, cx, cy, radius, color1, color2, centerColor) {
+      for (let i = 0; i < 16; i++) {
+        const angle = Math.PI * 2 * i / 16;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(0, -radius * .2);
+        ctx.quadraticCurveTo(-radius * .25, -radius * .9, 0, -radius);
+        ctx.quadraticCurveTo(radius * .25, -radius * .9, 0, -radius * .2);
+
+        ctx.fillStyle = i % 2 === 0 ? color1 : color2;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * .45, 0, Math.PI * 2);
+      ctx.fillStyle = centerColor;
+      ctx.fill();
+    }
+
+    // Garland
+
+    document.getElementById("imgGarland").src =
+      renderGraphic(1400, 140, (ctx, width) => {
+        const archWidth = width / 4;
+
+        for (let a = 0; a < 4; a++) {
+          const x0 = a * archWidth;
+          const x1 = x0 + archWidth;
+
+          ctx.beginPath();
+          ctx.moveTo(x0, 10);
+          ctx.quadraticCurveTo((x0 + x1) / 2, 118, x1, 10);
+          ctx.strokeStyle = "#f6dc96";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          for (let i = 0; i <= 10; i++) {
+            const t = i / 10;
+
+            drawMarigold(
+              ctx,
+              x0 + t * archWidth,
+              10 + 4 * t * (1 - t) * 54,
+              17,
+              "#fb8c00",
+              "#fdd835",
+              "#fff59d"
+            );
+          }
+        }
+      });
+
+    // Rangoli
+
+    document.getElementById("imgHeroRangoli").src =
+      renderGraphic(560, 560, (ctx, width, height) => {
+        ctx.translate(width / 2, height / 2);
+
+        const rings = [
+          { count: 20, radius: 215, size: 22, c1: "#f7a8be", c2: "#d9c5f2" },
+          { count: 14, radius: 155, size: 20, c1: "#ffb74d", c2: "#ffd54f" },
+          { count: 8, radius: 90, size: 18, c1: "#f7a8be", c2: "#ffd54f" }
+        ];
+
+        rings.forEach(ring => {
+          for (let i = 0; i < ring.count; i++) {
+            const angle = Math.PI * 2 * i / ring.count;
+
+            drawMarigold(
+              ctx,
+              Math.cos(angle) * ring.radius,
+              Math.sin(angle) * ring.radius,
+              ring.size,
+              ring.c1,
+              ring.c2,
+              "#fff8e1"
+            );
+          }
+        });
+      });
+
+    /* =========================
+       IMAGE FALLBACK
+    ========================= */
+
+    const fallbackImg = renderGraphic(600, 800, (ctx, width, height) => {
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+
+      gradient.addColorStop(0, "#fce7f0");
+      gradient.addColorStop(.5, "#efe5fa");
+      gradient.addColorStop(1, "#fde8d7");
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      drawMarigold(ctx, width / 2, height / 2, 110, "#f7a8be", "#ffd54f", "#fff");
+    });
+
+    document.querySelectorAll(".media-check").forEach(img => {
+      img.addEventListener("error", () => {
+        if (!img.dataset.fallback) {
+          img.dataset.fallback = "true";
+          img.src = fallbackImg;
+        }
+      });
+    });
+
+    /* =========================
+       MUSIC PLAYER
+    ========================= */
+
+    const musicBtn = document.getElementById("musicBtn");
+    const weddingAudio = document.getElementById("weddingAudio");
+
+    function updateMusicUI(playing) {
+      musicBtn.classList.toggle("active-music", playing);
+      musicBtn.setAttribute("aria-pressed", String(playing));
+      musicBtn.textContent = playing ? "🔊 सनई सुरू" : "🎶 सनई-चौघडा";
+    }
+
+    async function startMusic() {
+      try {
+        weddingAudio.volume = 0.8;
+        await weddingAudio.play();
+      } catch (error) {
+        console.error("Music playback failed:", error);
+        updateMusicUI(false);
+      }
+    }
+
+    function stopMusic() {
+      weddingAudio.pause();
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (!weddingAudio.paused) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    weddingAudio.addEventListener("play", () => updateMusicUI(true));
+    weddingAudio.addEventListener("pause", () => updateMusicUI(false));
+    weddingAudio.addEventListener("ended", () => updateMusicUI(false));
+
+    weddingAudio.addEventListener("error", () => {
+      console.error("MP3 file not found or unsupported:", weddingAudio.error);
+      updateMusicUI(false);
+    });
+
+    // Browser autoplay restriction: start on first user interaction.
+    let musicAttempted = false;
+
+    function startOnFirstInteraction() {
+      if (musicAttempted) return;
+
+      musicAttempted = true;
+
+      if (weddingAudio.paused) {
+        startMusic();
+      }
+    }
+
+    document.addEventListener("pointerdown", startOnFirstInteraction, { once: true });
+    document.addEventListener("keydown", startOnFirstInteraction, { once: true });
+
+    /* =========================
+       HERO SLIDESHOW
+    ========================= */
+
+    const slides = [...document.querySelectorAll(".hero-slide")];
+    const dots = [...document.querySelectorAll(".dot-btn")];
+
+    const sceneCaption = document.getElementById("sceneCaption");
+    const toggleSlideshowBtn = document.getElementById("toggleSlideshow");
+
+    let currentSlide = 0;
+    let slideshowRunning = true;
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentSlide);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSlide);
+      });
+
+      sceneCaption.textContent = slides[currentSlide].dataset.caption || "";
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.slide));
+      });
+    });
+
+    const slideshowTimer = setInterval(() => {
+      if (slideshowRunning) {
+        goToSlide(currentSlide + 1);
+      }
+    }, 4500);
+
+    toggleSlideshowBtn.addEventListener("click", () => {
+      slideshowRunning = !slideshowRunning;
+
+      toggleSlideshowBtn.textContent =
+        slideshowRunning ? "⏸ थांबवा" : "▶ सुरू करा";
+    });
+
+    /* =========================
+       AMBIENT PETALS
+    ========================= */
+
+    const ambientLayer = document.getElementById("ambientConfetti");
+
+    const petalPalette = [
+      ["#f7a8be", "#d46284"],
+      ["#ffb74d", "#e67e22"],
+      ["#e5c8ff", "#9b6fd4"],
+      ["#ffc2d4", "#e05780"]
+    ];
+
+    for (let i = 0; i < 24; i++) {
+      const element = document.createElement("div");
+      const isConfetti = i % 4 === 0;
+      const colors = petalPalette[i % petalPalette.length];
+
+      element.className = `ambient-piece ${isConfetti ? "ambient-confetti" : "ambient-petal"}`;
+
+      element.style.setProperty("--x", `${(i * 4.3 + Math.random() * 4) % 98}%`);
+      element.style.setProperty("--sz", `${11 + (i % 6) * 2.5}px`);
+      element.style.setProperty("--fall-dur", `${7.5 + (i % 5) * 1.8}s`);
+      element.style.setProperty("--delay", `${-(i * .65)}s`);
+      element.style.setProperty("--drift", `${(i % 2 === 0 ? 1 : -1) * (35 + (i % 4) * 22)}px`);
+      element.style.setProperty("--c1", colors[0]);
+      element.style.setProperty("--c2", colors[1]);
+
+      ambientLayer.appendChild(element);
+    }
+
+    /* =========================
+       PETAL BURST
+    ========================= */
+
+    const petalBurst = document.getElementById("petalBurst");
+
+    function triggerPetalBurst(count = 36) {
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        const isConfetti = i % 3 === 0;
+
+        const angle = Math.PI * 2 * i / count + (Math.random() - .5) * .35;
+        const distanceMid = 80 + Math.random() * 140;
+        const distanceEnd = 220 + Math.random() * 280;
+        const colors = petalPalette[i % petalPalette.length];
+
+        piece.className = `burst-piece ${isConfetti ? "burst-confetti" : "burst-petal"}`;
+
+        piece.style.setProperty("--bx", `${Math.cos(angle) * distanceMid}px`);
+        piece.style.setProperty("--by", `${Math.sin(angle) * distanceMid - 40}px`);
+        piece.style.setProperty("--ex", `${Math.cos(angle) * distanceEnd}px`);
+        piece.style.setProperty("--ey", `${Math.sin(angle) * distanceEnd + 140}px`);
+        piece.style.setProperty("--size", `${12 + Math.random() * 10}px`);
+        piece.style.setProperty("--dur", `${1.6 + Math.random() * 1.1}s`);
+        piece.style.setProperty("--c1", colors[0]);
+        piece.style.setProperty("--c2", colors[1]);
+
+        fragment.appendChild(piece);
+
+        piece.addEventListener("animationend", () => piece.remove(), { once: true });
+      }
+
+      petalBurst.appendChild(fragment);
+    }
+
+    document.getElementById("confettiBurstBtn").addEventListener("click", () => {
+      triggerPetalBurst(42);
+    });
+
+    /* =========================
+       SCRATCH MUHURT CARD
+    ========================= */
+
+    const scratchWrap = document.getElementById("scratchWrap");
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const scratchRevealContent = document.getElementById("scratchRevealContent");
+    const revealBtn = document.getElementById("revealScratch");
+
+    const ctx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+
+    let isDrawing = false;
+    let isRevealed = false;
+    let lastScratchCheck = 0;
+
+    function initScratchFoil() {
+      if (isRevealed) return;
+
+      const rect = scratchWrap.getBoundingClientRect();
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      scratchCanvas.width = Math.round(width * dpr);
+      scratchCanvas.height = Math.round(height * dpr);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, "#d49b38");
+      gradient.addColorStop(.5, "#f6dc96");
+      gradient.addColorStop(1, "#b87b22");
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      const lines = [
+        "शुभविवाहाचा मंगलमुहूर्त पाहण्यासाठी येथे",
+        "सोनेरी कार्ड स्क्रॅच करा..."
+      ];
+
+      const fontSize = Math.min(20, Math.max(13, width * .047));
+      const lineHeight = fontSize * 1.65;
+
+      ctx.font = `bold ${fontSize}px Hind, sans-serif`;
+      ctx.fillStyle = "#5b203a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      lines.forEach((line, index) => {
+        ctx.fillText(line, width / 2, height / 2 + (index - .5) * lineHeight, width - 32);
+      });
+    }
+
+    function openMuhurtCard() {
+      if (isRevealed) return;
+
+      isRevealed = true;
+      isDrawing = false;
+
+      scratchRevealContent.classList.remove("is-concealed");
+      scratchWrap.classList.add("card-opened");
+      scratchCanvas.classList.add("scratched");
+
+      triggerPetalBurst(28);
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (isRevealed) return;
+
+      const rect = scratchCanvas.getBoundingClientRect();
+
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Check scratch progress periodically, not on every movement.
+      const now = performance.now();
+
+      if (now - lastScratchCheck < 150) return;
+
+      lastScratchCheck = now;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = scratchCanvas.width;
+      const height = scratchCanvas.height;
+
+      const pixels = ctx.getImageData(0, 0, width, height).data;
+      let transparentPixels = 0;
+      let totalPixels = 0;
+
+      // Sample every fourth pixel to reduce processing.
+      for (let i = 3; i < pixels.length; i += 16) {
+        totalPixels++;
+
+        if (pixels[i] === 0) {
+          transparentPixels++;
+        }
+      }
+
+      if (transparentPixels / totalPixels > .42) {
+        openMuhurtCard();
+      }
+    }
+
+    initScratchFoil();
+
+    let resizeTimer;
+
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(initScratchFoil, 150);
+    });
+
+    scratchCanvas.addEventListener("pointerdown", event => {
+      if (isRevealed) return;
+
+      isDrawing = true;
+      scratchCanvas.setPointerCapture(event.pointerId);
+      scratchAt(event.clientX, event.clientY);
+    });
+
+    scratchCanvas.addEventListener("pointermove", event => {
+      if (isDrawing) {
+        scratchAt(event.clientX, event.clientY);
+      }
+    });
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    scratchCanvas.addEventListener("pointerup", stopDrawing);
+    scratchCanvas.addEventListener("pointercancel", stopDrawing);
+    window.addEventListener("pointerup", stopDrawing);
+
+    revealBtn.addEventListener("click", openMuhurtCard);
+
+    /* =========================
+       PHOTO LIGHTBOX
+    ========================= */
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightboxBtn = document.getElementById("closeLightbox");
+
+    function openLightbox(card) {
+      const image = card.querySelector("img");
+
+      lightboxImg.src = card.dataset.full || image.src;
+      lightboxImg.alt = image.alt;
+      lightboxCaption.textContent = card.dataset.cap || "";
+
+      lightbox.classList.add("open");
+      closeLightboxBtn.focus();
+    }
+
+    document.querySelectorAll(".reel-card").forEach(card => {
+      card.addEventListener("click", () => openLightbox(card));
+
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(card);
+        }
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+    });
+
+  </script>
+
+</body>
+</html>
